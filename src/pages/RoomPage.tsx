@@ -5,6 +5,8 @@ import { useApp } from "../state";
 import { UI } from "../i18n";
 import { go, href } from "../router";
 import { ROOMS, roomByYear } from "../data/rooms";
+import { toursThrough } from "../data/tours";
+import { TourIcon } from "../components/bits";
 import { Scene } from "../scenes/Scene";
 import { ArtifactView, artifactTitle } from "../artifacts/Artifacts";
 import { KindIcon, fmt } from "../components/bits";
@@ -239,6 +241,32 @@ export function RoomPage({ year }: { year: number }) {
               </section>
               <N2ICorner r={r} />
             </div>
+
+            <section className="room-tours" aria-labelledby="room-tours-title">
+              <h2 id="room-tours-title" className="eyebrow">
+                {t({ fr: "Les histoires qui passent par cette salle", en: "Stories passing through this room", ar: "القصص التي تمرّ بهذه القاعة" })}
+              </h2>
+              <ul>
+                {toursThrough(r.year).map((tour) => {
+                  const i = tour.stops.findIndex((s) => s.year === r.year);
+                  return (
+                    <li key={tour.id}>
+                      <a href={href(`tour/${tour.id}?step=${i}`)} className="tour-chip" style={{ ["--c" as string]: tour.color }}>
+                        <span className="tour-chip-icon">
+                          <TourIcon icon={tour.icon} />
+                        </span>
+                        <span>
+                          <strong>{t(tour.title)}</strong>
+                          <small>
+                            {t(tour.guide.name)} · {i + 1}/{tour.stops.length}
+                          </small>
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
 
             {r.sources && (
               <section className="sources">

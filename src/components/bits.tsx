@@ -1,8 +1,8 @@
-import { Brain, Heart, Globe2, MessageCircle, Rocket, Code2, Moon, Cpu, FlaskConical, Stethoscope, Leaf, Users, Palette, Sparkles } from "lucide-react";
+import { Brain, Heart, Globe2, MessageCircle, Rocket, Code2, Moon, Gamepad2, Building2, Sun, Cpu, FlaskConical, Stethoscope, Leaf, Users, Palette, Sparkles } from "lucide-react";
 import type { ExhibitKind, Tour } from "../types";
 
 export function TourIcon({ icon, size = 22 }: { icon: Tour["icon"]; size?: number }) {
-  const I = { brain: Brain, heart: Heart, globe: Globe2, message: MessageCircle, rocket: Rocket, code: Code2, moon: Moon }[icon];
+  const I = { brain: Brain, heart: Heart, globe: Globe2, message: MessageCircle, rocket: Rocket, code: Code2, moon: Moon, gamepad: Gamepad2, city: Building2, sparkle: Sparkles, sun: Sun }[icon];
   return <I size={size} aria-hidden />;
 }
 

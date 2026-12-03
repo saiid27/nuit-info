@@ -1,6 +1,8 @@
 import { T, type Tour } from "../types";
+import { PROLOGUES, STORY_CHOICES } from "./storyChoices";
+import { TOURS_2 } from "./tours2";
 
-export const TOURS: Tour[] = [
+const BASE: Tour[] = [
   {
     id: "machines",
     icon: "brain",
@@ -804,3 +806,15 @@ export const TOURS: Tour[] = [
     ],
   },
 ];
+
+/** All tours, with the story choices and prologues merged into the original seven. */
+export const TOURS: Tour[] = [
+  ...BASE.map((tour) => ({
+    ...tour,
+    prologue: tour.prologue ?? PROLOGUES[tour.id],
+    stops: tour.stops.map((s) => ({ ...s, choice: s.choice ?? STORY_CHOICES[tour.id]?.[s.year] })),
+  })),
+  ...TOURS_2,
+];
+
+export const toursThrough = (year: number) => TOURS.filter((t) => t.stops.some((s) => s.year === year));

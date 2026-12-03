@@ -2310,3 +2310,237 @@ input[type="range"] {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/* ───────────────────────── story tours ───────────────────────── */
+.profile-card {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 24px;
+  margin-bottom: 26px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, rgba(126, 249, 255, 0.07), rgba(255, 210, 63, 0.07));
+}
+.profile-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+@media (max-width: 700px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+  }
+}
+.trait-bars {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+.trait-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 180px) 1fr 24px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.trait-track {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: block;
+}
+.trait-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  width: 0;
+}
+.small-eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--c);
+}
+.tour-timeline span.c {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent);
+}
+.player-body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 20px;
+  padding-inline-end: var(--gutter);
+  align-items: start;
+}
+@media (max-width: 1000px) {
+  .player-body {
+    grid-template-columns: 1fr;
+    padding-inline: 0;
+  }
+  .journal {
+    margin: 0 var(--gutter) 10px;
+  }
+}
+.journal {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  font-size: 0.88rem;
+}
+.journal summary {
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.journal ol {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.journal li {
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--t);
+  line-height: 1.35;
+}
+.journal li .mono {
+  color: var(--t);
+  font-weight: 700;
+  margin-inline-end: 4px;
+}
+.skip-btn {
+  margin-top: 6px;
+  opacity: 0.8;
+  font-family: var(--ui);
+  font-size: 0.8rem;
+}
+.guide-text p {
+  margin: 0;
+}
+.story-choice {
+  margin: 4px 0 16px;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+.story-choice.is-made {
+  border-style: solid;
+}
+.story-q {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.story-options {
+  display: grid;
+  gap: 8px;
+}
+.story-opt {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+.story-opt:hover:not(:disabled) {
+  border-color: var(--t);
+  transform: translateX(4px);
+}
+[dir="rtl"] .story-opt:hover:not(:disabled) {
+  transform: translateX(-4px);
+}
+.story-opt:disabled {
+  cursor: default;
+}
+.story-opt-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--t);
+  flex: none;
+}
+.story-opt.is-picked {
+  border-color: var(--t);
+  background: color-mix(in srgb, var(--t) 18%, transparent);
+}
+.story-opt.is-picked .story-opt-dot {
+  background: var(--t);
+}
+.story-opt.is-dim {
+  opacity: 0.4;
+}
+.story-reply {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border-inline-start: 3px solid var(--c);
+}
+.story-reply .guide-name {
+  color: var(--c);
+}
+.story-reply-text p {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+}
+.track-dot.has-choice {
+  border-radius: 4px;
+  rotate: 45deg;
+}
+.track-dot.has-choice.is-past,
+.track-dot.has-choice.is-on {
+  background: var(--t, var(--c));
+}
+.track-dot:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.prologue .guide-text {
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+}
+.ending-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+.path {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 6px;
+}
+.path li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-inline-start: 3px solid var(--t);
+}
+.path-year {
+  color: var(--t);
+  font-weight: 700;
+}
+.room-tours ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}

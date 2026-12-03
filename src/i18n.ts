@@ -142,9 +142,9 @@ export const UI = {
   // Tours
   toursTitle: T("Visites guidées à travers 40 ans", "Guided tours across 40 years", "جولات مرشدة عبر 40 عامًا"),
   toursLead: T(
-    "Chaque visite traverse le temps de 2006 à 2046 en suivant un seul fil de la vie humaine. Votre guide vous pose des questions en route : répondez pour collecter des cristaux de mémoire.",
-    "Each tour crosses time from 2006 to 2046 following a single thread of human life. Your guide asks questions along the way: answer to collect memory crystals.",
-    "كل جولة تعبر الزمن من 2006 إلى 2046 متتبعةً خيطًا واحدًا من حياة البشر. يطرح عليك مرشدك أسئلة في الطريق: أجب لتجمع بلّورات الذاكرة.",
+    "Chaque visite est une histoire interactive qui traverse le temps de 2006 à 2046. Votre guide vous raconte sa vie et, aux moments clés, c'est vous qui décidez. Vos choix dessinent votre profil : Explorateur·rice, Gardien·ne ou Bâtisseur·se, et changent la fin de l'histoire.",
+    "Every tour is an interactive story crossing time from 2006 to 2046. Your guide tells you their life and, at key moments, you decide. Your choices draw your profile (Explorer, Guardian or Builder) and change the ending.",
+    "كل جولة قصة تفاعلية تعبر الزمن من 2006 إلى 2046. يحكي لك مرشدك حياته، وفي اللحظات الحاسمة أنت من يقرر. ترسم اختياراتك ملفك: مستكشف أو حارس أو بانٍ، وتغيّر نهاية القصة.",
   ),
   stops: T("étapes", "stops", "محطة"),
   begin: T("Commencer la visite", "Start the tour", "ابدأ الجولة"),

@@ -31,7 +31,7 @@ export function App() {
   else if (page === "tour") {
     const tour = TOURS.find((x) => x.id === arg);
     current = "tours";
-    content = tour ? <TourPlayer key={tour.id} tour={tour} step={Number(query.get("step") ?? 0)} /> : <ToursPage />;
+    content = tour ? <TourPlayer key={tour.id} tour={tour} step={Number(query.get("step") ?? -1)} /> : <ToursPage />;
   } else if (page === "about") content = <About />;
   else
     content = (

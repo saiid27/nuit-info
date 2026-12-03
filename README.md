@@ -13,11 +13,15 @@ A prompt typed into an obscure AI threw you to 2046. You came back with one miss
 - **An interactive object in every room:**
   - quiz, flip cards, before/after slider, chat terminal
   - slide-to-unlock (2007), neural network (2012), go move 37 (2016), black-hole focus (2019), participants chart (2020), time dial (2026), solar storm (2029), 2038 overflow clock, memory game (2043)
-- **7 interactive guided tours across all 40 years:** AI, health, planet, connected voices, space, shared code, and the history of the Nuit de l'Info. Each has:
-  - a guide from 2046
-  - a rolling "time jump" year counter
-  - checkpoint questions that award memory crystals
-  - a souvenir ticket at the end
+- **11 interactive story tours, each crossing all 40 years:**
+  - AI, health, planet, connected voices, space, shared code, the history of the Nuit de l'Info, games, cities, women in science, and Africa and the Arab world
+  - each opens with a prologue from a guide living in 2046
+  - at key years you make a decision; the guide reacts, and your logbook records it
+  - you can't skip ahead past a decision you haven't made
+  - every choice leans toward a profile (Explorer, Guardian or Builder), which picks the ending
+  - the end screen recaps your path and adds a souvenir ticket; your overall profile across all tours appears on the Tours page
+  - quiz checkpoints award memory crystals
+- **Every room lists the stories that pass through it**, with links straight to that chapter.
 - **"Memory of the future" meter:** every room you visit saves a fragment.
 - **Accessibility:**
   - French, English and Arabic (with right-to-left layout)
@@ -39,5 +43,7 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 
 - `src/data/past1.ts`, `past2.ts`: Archive Wing rooms
 - `src/data/future1.ts`, `future2.ts`: future rooms
-- `src/data/tours.ts`: the 7 tours
+- `src/data/tours.ts`, `tours2.ts`: the 11 tours
+- `src/data/storyChoices.ts`: decisions for the original 7 tours
+- `src/data/endings.ts`: profiles and endings
 - `src/i18n.ts`: interface text in FR / EN / AR

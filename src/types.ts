@@ -71,10 +71,16 @@ export type Room = {
   sources?: { label: string; url: string }[];
 };
 
+/** The three ways of travelling through time; every story choice leans toward one of them. */
+export type Trait = "curious" | "care" | "build";
+
+export type Choice = { q: L; options: { label: L; reply: L; trait: Trait }[] };
+
 export type TourStop = {
   year: number;
   text: L;
   ask?: { q: L; options: L[]; answer: number };
+  choice?: Choice;
 };
 
 export type Tour = {
@@ -83,6 +89,8 @@ export type Tour = {
   subtitle: L;
   guide: { name: L; role: L };
   color: string;
-  icon: "brain" | "heart" | "globe" | "message" | "rocket" | "code" | "moon";
+  icon: "brain" | "heart" | "globe" | "message" | "rocket" | "code" | "moon" | "gamepad" | "city" | "sparkle" | "sun";
+  /** Opening line of the story, before the first time jump. */
+  prologue?: L;
   stops: TourStop[];
 };

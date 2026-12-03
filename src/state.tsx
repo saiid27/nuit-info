@@ -3,7 +3,8 @@ import type { L, Lang } from "./types";
 import { ROOMS } from "./data/rooms";
 
 type Settings = { lang: Lang; reduceMotion: boolean; contrast: boolean; textScale: number };
-type Progress = { visited: number[]; crystals: number; tours: string[]; pledge: string };
+/** story[tourId][step] = index of the option picked at that step. */
+type Progress = { visited: number[]; crystals: number; tours: string[]; pledge: string; story: Record<string, Record<number, number>> };
 
 type Ctx = Settings &
   Progress & {
@@ -13,6 +14,8 @@ type Ctx = Settings &
     addCrystal: () => void;
     finishTour: (id: string) => void;
     savePledge: (s: string) => void;
+    choose: (tour: string, step: number, option: number) => void;
+    resetStory: (tour: string) => void;
     memory: number;
   };
 
@@ -56,6 +59,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     crystals: saved.crystals ?? 0,
     tours: saved.tours ?? [],
     pledge: saved.pledge ?? "",
+    story: saved.story ?? {},
   });
 
   useEffect(() => {
@@ -88,11 +92,17 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [],
   );
   const savePledge = useCallback((pledge: string) => setProgress((p) => ({ ...p, pledge })), []);
+  const choose = useCallback(
+    (tour: string, step: number, option: number) =>
+      setProgress((p) => ({ ...p, story: { ...p.story, [tour]: { ...p.story[tour], [step]: option } } })),
+    [],
+  );
+  const resetStory = useCallback((tour: string) => setProgress((p) => ({ ...p, story: { ...p.story, [tour]: {} } })), []);
 
   // Memory starts at 12 % (what you remember on arrival) and each room restores a share of the rest.
   const memory = Math.min(100, Math.round(12 + (88 * progress.visited.length) / ROOMS.length));
 
-  const value: Ctx = { ...settings, ...progress, set, t, visit, addCrystal, finishTour, savePledge, memory };
+  const value: Ctx = { ...settings, ...progress, set, t, visit, addCrystal, finishTour, savePledge, choose, resetStory, memory };
   return <SettingsCtx.Provider value={value}>{children}</SettingsCtx.Provider>;
 }
 
