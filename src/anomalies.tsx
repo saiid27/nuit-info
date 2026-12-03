@@ -122,6 +122,20 @@ export const ANOMALIES: AnomalyDef[] = [
       "نقطة باهتة بعد 2046، في 2047. هذه الذكرى لم تُكتب بعد… ربما عليك أنت أن تكتبها.",
     ),
   },
+  {
+    id: "falsememory",
+    where: T("Dernière étape d'une visite-histoire", "Last stop of a story tour", "المحطة الأخيرة في جولة قصصية"),
+    clue: T(
+      "À la fin d'une histoire, votre guide se souvient de vous… un peu trop bien. Relisez votre carnet de route.",
+      "At the end of a story, your guide remembers you… a little too well. Reread your logbook.",
+      "في نهاية قصة ما، يتذكرك مرشدك… أكثر مما ينبغي. أعد قراءة دفتر رحلتك.",
+    ),
+    reveal: T(
+      "À la dernière étape, le guide cite une phrase que vous « lui avez dite » des années plus tôt. Vérifiez le carnet : vous aviez choisi une autre réponse. C'est un faux souvenir, glissé par la matrice.",
+      "At the last stop, the guide quotes something you \"told them\" years earlier. Check the logbook: you chose a different answer. It's a false memory planted by the matrix.",
+      "في المحطة الأخيرة، يقتبس المرشد جملة «قلتَها له» قبل سنوات. راجع الدفتر: لقد اخترتَ جوابًا آخر. إنها ذكرى زائفة زرعتها المصفوفة.",
+    ),
+  },
 ];
 
 /** Wraps a discreet element: clicking or pressing Enter on it files the anomaly. */

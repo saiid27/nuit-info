@@ -83,6 +83,10 @@ function messageFor(e: AppEvent): Msg | null {
             : T(`Anomalie ${e.n}/${e.total} consignée ! Quelque chose cloche dans la réalité…`, `Anomaly ${e.n}/${e.total} filed! Something is wrong with reality…`, `تم تسجيل الشذوذ ${e.n}/${e.total}! هناك خلل ما في الواقع…`),
         actions: ["dossier"],
       };
+    case "network":
+      return e.online
+        ? { p: 2, text: T("Le réseau est revenu. Fin du Grand Silence !", "The network is back. The Great Silence is over!", "عادت الشبكة. انتهى الصمت الكبير!") }
+        : { p: 1, text: T("Plus de réseau ? Comme en 2029 ! Pas de panique : le musée fonctionne hors ligne.", "No network? Just like 2029! Don't panic: the museum works offline.", "لا شبكة؟ تمامًا كما في 2029! لا داعي للذعر: المتحف يعمل دون اتصال."), actions: ["nextRoom"] };
     case "pingu":
       if (e.state === "start") return { p: 1, text: T("← → pour marcher, Espace ou ↑ pour sauter, Échap pour arrêter. Les boutons font rebondir !", "← → to walk, Space or ↑ to jump, Esc to stop. Buttons are bouncy!", "← → للمشي، المسافة أو ↑ للقفز، Esc للتوقف. الأزرار تقفز!") };
       if (e.state === "win") return { p: 1, text: T("La banquise de Pingu est reconstruite ! Il vous remercie avec un poisson.", "Pingu's ice floe is rebuilt! He thanks you with a fish.", "أُعيد بناء جليد بينغو! يشكرك بسمكة.") };
@@ -219,7 +223,7 @@ export function Mascot({ year, onTour = false }: { year?: number; onTour?: boole
   const actions: Action[] = info ? [] : msg?.actions ?? [];
 
   return (
-    <aside className={`mascot ${clippy ? "is-clippy" : ""} ${reduceMotion ? "" : "can-move"} ${onTour ? "on-tour" : ""}`} aria-label={t(N.name)}>
+    <aside className={`mascot ${clippy ? "is-clippy" : ""} ${reduceMotion ? "" : "can-move"} ${onTour ? "on-tour" : ""} ${bubbleText ? "has-msg" : ""}`} aria-label={t(N.name)}>
       <AnimatePresence>
         {(bubbleText || panel) && (
           <motion.div className="mascot-bubble" initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10 }}>

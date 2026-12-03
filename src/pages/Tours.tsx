@@ -12,6 +12,8 @@ import { TourIcon } from "../components/bits";
 import { T, type L, type Tour, type TourStop, type Trait } from "../types";
 import { emit, game } from "../events";
 import { Anomaly } from "../anomalies";
+import { drawTicket, download, share, canShareFiles } from "../souvenir";
+import { Download, Share2 } from "lucide-react";
 
 const S = {
   choose: T("Choisissez pour continuer l'histoire", "Choose to continue the story", "اختر لتواصل القصة"),
@@ -348,6 +350,23 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
   };
   const years = tour.stops.map((s) => s.year);
   const counts = countTraits(tour, picks);
+  // The matrix plants a false memory: the guide quotes an option you did not choose, from your first decision.
+  const falseMemory = (() => {
+    const i = tour.stops.findIndex((s, k) => s.choice && picks[k] !== undefined);
+    if (i < 0) return null;
+    const ch = tour.stops[i].choice!;
+    return { year: tour.stops[i].year, label: ch.options[(picks[i] + 1) % ch.options.length].label };
+  })();
+  const ticket = () =>
+    drawTicket({
+      tour,
+      lang,
+      profile: dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced", "متوازن")),
+      path: tour.stops.flatMap((s, i) => (s.choice && picks[i] !== undefined ? [{ year: s.year, trait: s.choice.options[picks[i]].trait }] : [])),
+      crystals: earned.size,
+      brand: t(UI.brand),
+      tagline: t(UI.tourEndLead),
+    });
   // You can't jump past a decision you haven't made yet.
   const firstOpen = tour.stops.findIndex((s, i) => s.choice && picks[i] === undefined);
   const lockFrom = firstOpen === -1 ? total : firstOpen;
@@ -441,6 +460,13 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
                       <strong>{t(tour.guide.name)}</strong> <span className="muted">· {t(tour.guide.role)}</span>
                     </p>
                     <Typed key={`${step}-${lang}`} text={t(stop.text)} className="guide-text" onDone={() => setTextDone(true)} />
+                    {textDone && step === total - 1 && falseMemory && (
+                      <p className="guide-recall">
+                        {t(T("Et comme vous me l'avez dit en", "And as you told me in", "وكما قلتَ لي في"))} {falseMemory.year} :{" "}
+                        {/* Anomaly: the guide quotes an option the visitor did NOT pick. */}
+                        <Anomaly id="falsememory">« {t(falseMemory.label)} »</Anomaly>
+                      </p>
+                    )}
                   </div>
                 </div>
                 {textDone && stop.choice && (
@@ -497,6 +523,14 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
                   </div>
                 </div>
                 <div className="row gap wrap center">
+                  <button className="btn btn-accent" onClick={async () => download(await ticket(), `musee-des-nuits-${tour.id}.png`)}>
+                    <Download size={16} aria-hidden /> {t(T("Télécharger mon billet", "Download my ticket", "نزّل تذكرتي"))}
+                  </button>
+                  {canShareFiles() && (
+                    <button className="btn" onClick={async () => share(await ticket(), `musee-des-nuits-${tour.id}.png`, t(tour.title))}>
+                      <Share2 size={16} aria-hidden /> {t(T("Partager", "Share", "مشاركة"))}
+                    </button>
+                  )}
                   <button
                     className="btn"
                     onClick={() => {
@@ -506,7 +540,7 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
                   >
                     <RotateCcw size={16} aria-hidden /> {t(S.restart)}
                   </button>
-                  <a className="btn btn-accent" href={href("tours")}>
+                  <a className="btn" href={href("tours")}>
                     {t(UI.otherTour)}
                   </a>
                 </div>

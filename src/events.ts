@@ -8,7 +8,8 @@ export type AppEvent =
   | { type: "tourStart"; id: string }
   | { type: "tourEnd"; id: string }
   | { type: "anomaly"; n: number; total: number }
-  | { type: "pingu"; state: "start" | "win" | "quit" };
+  | { type: "pingu"; state: "start" | "win" | "quit" }
+  | { type: "network"; online: boolean };
 
 type Fn = (e: AppEvent) => void;
 const subs = new Set<Fn>();

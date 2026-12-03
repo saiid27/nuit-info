@@ -9,6 +9,9 @@ import { TOURS } from "../data/tours";
 import { Scene } from "../scenes/Scene";
 import { TourIcon } from "../components/bits";
 import { Spiral } from "../components/Spiral";
+import { Intro, useNightClock } from "../components/Intro";
+import { AnimatePresence } from "motion/react";
+import { Sunrise } from "lucide-react";
 import { Anomaly } from "../anomalies";
 import { Shuffle } from "lucide-react";
 import { T } from "../types";
@@ -69,13 +72,33 @@ function TimeRibbon() {
   );
 }
 
+const INTRO_KEY = "musee-des-nuits:intro";
+const seenIntro = () => {
+  try {
+    return sessionStorage.getItem(INTRO_KEY) === "1";
+  } catch {
+    return true;
+  }
+};
+
 export function Hall() {
   const { t, reduceMotion, pledge, savePledge } = useApp();
+  const [intro, setIntro] = useState(() => !seenIntro() && !reduceMotion);
+  const endIntro = () => {
+    try {
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      /* private mode: the intro may replay, that's fine */
+    }
+    setIntro(false);
+  };
+  const night = useNightClock();
   const [draft, setDraft] = useState(pledge);
   const [saved, setSaved] = useState(false);
 
   return (
     <div className="hall">
+      <AnimatePresence>{intro && <Intro onDone={endIntro} />}</AnimatePresence>
       <section className="hero" style={{ background: `linear-gradient(180deg, ${HALL_PALETTE.bg[0]}, ${HALL_PALETTE.bg[1]})` }}>
         <Scene kind="starfield" palette={HALL_PALETTE} density={1.3} still={reduceMotion} />
         <div className="hero-moon" aria-hidden />
@@ -83,6 +106,18 @@ export function Hall() {
           <motion.p className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             {t(UI.hallKicker)}
           </motion.p>
+          {night && (
+            <p className="night-clock" role="timer" aria-live="off">
+              <Sunrise size={16} aria-hidden />
+              {t(T("Nuit en cours · lever du soleil dans", "Night in progress · sunrise in", "الليلة جارية · شروق الشمس بعد"))}{" "}
+              <strong className="mono">
+                {night.h} h {String(night.m).padStart(2, "0")}
+              </strong>
+              <span className="night-bar" aria-hidden>
+                <span style={{ width: `${night.progress * 100}%` }} />
+              </span>
+            </p>
+          )}
           <motion.h1 className="hero-title" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
             {t(UI.hallTitle)}
           </motion.h1>

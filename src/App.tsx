@@ -1,16 +1,17 @@
-import { useEffect } from "react";
+import { Component, lazy, Suspense, useEffect, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { useRoute, href } from "./router";
 import { useApp } from "./state";
 import { Layout } from "./components/Layout";
 import { Hall } from "./pages/Hall";
-import { MapPage } from "./pages/MapPage";
+const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.MapPage })));
 import { RoomPage } from "./pages/RoomPage";
-import { ToursPage, TourPlayer } from "./pages/Tours";
-import { About } from "./pages/About";
+const ToursPage = lazy(() => import("./pages/Tours").then((m) => ({ default: m.ToursPage })));
+const TourPlayer = lazy(() => import("./pages/Tours").then((m) => ({ default: m.TourPlayer })));
+const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
 import { TOURS } from "./data/tours";
 import { UI } from "./i18n";
-import { AnomaliesPage } from "./pages/Anomalies";
+const AnomaliesPage = lazy(() => import("./pages/Anomalies").then((m) => ({ default: m.AnomaliesPage })));
 import { emit } from "./events";
 
 export function App() {
@@ -54,7 +55,33 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion={reduceMotion ? "always" : "never"}>
-      <Layout current={current}>{content}</Layout>
+      <Layout current={current}>
+        <TimeFault key={page + (arg ?? "")}>
+          <Suspense fallback={<div className="page loading" aria-busy="true" />}>{content}</Suspense>
+        </TimeFault>
+      </Layout>
     </MotionConfig>
   );
+}
+
+/** If a page crashes, show a "temporal fault" instead of a blank screen. */
+class TimeFault extends Component<{ children: ReactNode }, { err: boolean }> {
+  state = { err: false };
+  static getDerivedStateFromError() {
+    return { err: true };
+  }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <div className="page" role="alert">
+        <h1 className="glitch-text" data-text="Faille temporelle · Temporal fault">
+          Faille temporelle · Temporal fault · خلل زمني
+        </h1>
+        <p className="lead">Ce souvenir n'a pas pu se charger. · This memory could not load. · تعذّر تحميل هذه الذكرى.</p>
+        <a className="btn btn-accent" href="#/" onClick={() => setTimeout(() => location.reload(), 0)}>
+          ↺ 2026
+        </a>
+      </div>
+    );
+  }
 }

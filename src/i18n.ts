@@ -30,7 +30,8 @@ export function formatNight(s: string, lang: Lang) {
   return s
     .replace(/1ᵉʳ/g, "1")
     .replace(/(\d{1,2}) déc\./g, lang === "en" ? `${month} $1` : `$1 ${month}`)
-    .replace(/(\d{1,2})h(\d{2})/g, "$1:$2");
+    .replace(/(\d{1,2})h(\d{2})/g, "$1:$2")
+    .replace("→", lang === "ar" ? "←" : "→");
 }
 
 export const UI = {

@@ -94,3 +94,13 @@ export type Tour = {
   prologue?: L;
   stops: TourStop[];
 };
+
+/** The museum's own architecture changes with time: each era borrows the web design of its years. */
+export type Era = "gloss" | "flat" | "neon" | "holo";
+export const eraOf = (year: number): Era => (year <= 2010 ? "gloss" : year <= 2016 ? "flat" : year <= 2026 ? "neon" : "holo");
+export const ERA_NAMES: Record<Era, L> = {
+  gloss: T("Ère du Web 2.0 brillant", "Glossy Web 2.0 era", "حقبة الويب 2.0 اللامع"),
+  flat: T("Ère du design plat", "Flat design era", "حقبة التصميم المسطّح"),
+  neon: T("Ère du verre et des néons", "Glass & neon era", "حقبة الزجاج والنيون"),
+  holo: T("Ère holographique", "Holographic era", "الحقبة الهولوغرافية"),
+};

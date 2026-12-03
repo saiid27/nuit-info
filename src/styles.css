@@ -2654,13 +2654,13 @@ input[type="range"] {
   font-weight: 600;
 }
 .glitch-text,
-.room.is-twist .room-title {
+.room.is-twist .room-title-text {
   position: relative;
 }
 .glitch-text::before,
 .glitch-text::after,
-.room.is-twist .room-title::before,
-.room.is-twist .room-title::after {
+.room.is-twist .room-title-text::before,
+.room.is-twist .room-title-text::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
@@ -2668,12 +2668,12 @@ input[type="range"] {
   opacity: 0;
 }
 .glitch-text::before,
-.room.is-twist .room-title::before {
+.room.is-twist .room-title-text::before {
   color: #ff3df2;
   animation: glitch-a 5s infinite steps(1);
 }
 .glitch-text::after,
-.room.is-twist .room-title::after {
+.room.is-twist .room-title-text::after {
   color: #3dfcff;
   animation: glitch-b 5s infinite steps(1);
 }
@@ -3025,7 +3025,10 @@ kbd {
 }
 .is-clippy .mascot-btn {
   border-color: #ffd23f;
-  animation: nag 1.2s ease-in-out infinite;
+}
+/* Pushy mode bounces three times per nag, never while hovered or focused. */
+.is-clippy.has-msg .mascot-btn:not(:hover):not(:focus-visible) {
+  animation: nag 0.6s ease-in-out 3;
 }
 @keyframes nag {
   50% {
@@ -3284,4 +3287,273 @@ kbd {
 }
 .mascot.on-tour .mascot-bubble {
   border-radius: 18px 4px 18px 18px;
+}
+
+/* ═════════════════════ eras: the museum's architecture changes with time ═════════════════════ */
+.exhibit {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+  position: relative;
+}
+.exhibit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.14), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.exhibit:hover::after {
+  opacity: 1;
+}
+.badge-era {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+/* 2006–2010: glossy Web 2.0, bevels, reflections, aqua buttons */
+.era-gloss .exhibit {
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #c9d3e0 48%, #8a96a8 52%, #b7c3d3 100%);
+  padding: 6px;
+}
+.era-gloss .exhibit-frame {
+  border-radius: 12px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--b2) 70%, #fff 8%) 0%, var(--b1) 55%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -8px 20px rgba(0, 0, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+.era-gloss .exhibit-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
+  border-radius: 12px 12px 50% 50% / 12px 12px 18px 18px;
+  pointer-events: none;
+}
+.era-gloss .room-title {
+  -webkit-box-reflect: below -18px linear-gradient(transparent 60%, rgba(255, 255, 255, 0.18));
+}
+.era-gloss .artifact,
+.era-gloss .n2i {
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.era-gloss .btn-accent,
+.era-gloss .quiz-opt:hover:not(:disabled) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.08) 51%);
+}
+
+/* 2011–2016: flat design, solid blocks, square corners, long shadows */
+.era-flat .exhibit {
+  border-radius: 0;
+  padding: 0;
+  background: var(--a);
+  box-shadow: none;
+}
+.era-flat .exhibit-frame {
+  border-radius: 0;
+  border: none;
+  background: var(--b1);
+  margin: 0 0 6px;
+}
+.era-flat .room-title {
+  text-shadow: 1px 1px 0 color-mix(in srgb, var(--a) 70%, #000), 2px 2px 0 color-mix(in srgb, var(--a) 60%, #000), 3px 3px 0 color-mix(in srgb, var(--a) 50%, #000), 4px 4px 0 color-mix(in srgb, var(--a) 40%, #000), 5px 5px 0 color-mix(in srgb, var(--a) 30%, #000), 6px 6px 0 color-mix(in srgb, var(--a) 20%, #000);
+}
+[dir="rtl"] .era-flat .room-title {
+  text-shadow: -1px 1px 0 color-mix(in srgb, var(--a) 70%, #000), -2px 2px 0 color-mix(in srgb, var(--a) 60%, #000), -3px 3px 0 color-mix(in srgb, var(--a) 50%, #000), -4px 4px 0 color-mix(in srgb, var(--a) 40%, #000);
+}
+.era-flat .artifact,
+.era-flat .n2i,
+.era-flat .quiz-opt,
+.era-flat .chip,
+.era-flat .btn {
+  border-radius: 0;
+  backdrop-filter: none;
+}
+.era-flat .artifact {
+  background: color-mix(in srgb, var(--b1) 90%, #000);
+}
+.era-flat .exhibit-kind svg {
+  padding: 3px;
+  background: var(--a);
+  color: #000;
+  box-sizing: content-box;
+}
+
+/* 2017–2026: glass and neon */
+.era-neon .exhibit {
+  background: linear-gradient(135deg, var(--a), transparent 40%, transparent 60%, var(--a2));
+  padding: 1.5px;
+  border-radius: 18px;
+  box-shadow: 0 0 30px color-mix(in srgb, var(--a) 22%, transparent);
+}
+.era-neon .exhibit-frame {
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--b1) 80%, transparent);
+  backdrop-filter: blur(14px);
+}
+.era-neon .room-title {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--a) 55%, transparent), 0 0 2px #fff;
+}
+.era-neon .artifact {
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--a) 10%, transparent);
+}
+
+/* 2027–2046: holographic, iridescent borders, scanlines */
+.era-holo .exhibit {
+  padding: 2px;
+  border-radius: 22px 4px 22px 4px;
+  background: conic-gradient(from var(--holo, 0deg), #7ef9ff, #ff9ff3, #ffd23f, #a3e635, #7ef9ff);
+  animation: holo-spin 8s linear infinite;
+}
+@property --holo {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes holo-spin {
+  to {
+    --holo: 360deg;
+  }
+}
+.era-holo .exhibit-frame {
+  border-radius: 20px 3px 20px 3px;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px), color-mix(in srgb, var(--b1) 88%, #000);
+}
+.era-holo .room-title-text {
+  background: linear-gradient(100deg, var(--ink) 20%, var(--a) 45%, var(--a2) 60%, var(--ink) 85%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holo-text 7s ease-in-out infinite alternate;
+}
+@keyframes holo-text {
+  to {
+    background-position: 100% 0;
+  }
+}
+.era-holo .artifact,
+.era-holo .n2i {
+  border-radius: 26px 6px 26px 6px;
+}
+:root[data-contrast="high"] .era-holo .room-title-text {
+  color: #fff;
+  background: none;
+}
+:root[data-contrast="high"] .exhibit {
+  background: #fff !important;
+  animation: none;
+}
+
+.room-title-text {
+  display: inline-block;
+  position: relative;
+}
+
+/* ───────────────────────── intro & night clock ───────────────────────── */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.intro-term {
+  width: min(760px, calc(100% - 32px));
+  font-family: var(--mono);
+  color: #7ef9ff;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+}
+.intro-term p {
+  margin: 0 0 12px;
+}
+.intro-err {
+  color: #ff3b3b;
+  font-weight: 700;
+  animation: shake 0.3s 3;
+}
+.intro-year {
+  font-size: clamp(5rem, 22vw, 16rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 60px #7ef9ff, 0 0 120px #ffd23f;
+  margin: 0;
+}
+.intro.is-land {
+  background: radial-gradient(circle, #101a4d, #000 70%);
+}
+.intro-land {
+  text-align: center;
+  padding: 16px;
+}
+.intro-land .mono {
+  color: #ffd23f;
+}
+.intro-land-text {
+  font-family: var(--display);
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  color: #fff;
+}
+.intro-mem {
+  opacity: 0.8;
+}
+.intro-skip {
+  position: absolute;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.night-clock {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 210, 63, 0.1);
+  border: 1px solid rgba(255, 210, 63, 0.35);
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.night-bar {
+  width: 80px;
+  height: 4px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.15);
+  overflow: hidden;
+  display: inline-block;
+}
+.night-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #101a4d, #ffd23f);
+}
+.guide-recall {
+  margin: 10px 0 0;
+  font-family: var(--display);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* Monospace fonts have no Arabic glyphs: Cairo keeps letters joined, tabular digits keep numbers aligned. */
+:root[lang="ar"] .mono,
+:root[lang="ar"] .bug-int,
+:root[lang="ar"] .bug-date {
+  font-family: "Cairo", var(--mono);
+  font-feature-settings: "tnum";
+  letter-spacing: 0;
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowRight, Map as MapIcon, Moon, Shuffle, Archive, Telescope, ExternalLink, Gem } from "lucide-react";
 import { useApp } from "../state";
@@ -14,7 +14,7 @@ import { formatDate, formatNight } from "../i18n";
 import { Scene } from "../scenes/Scene";
 import { ArtifactView, artifactTitle } from "../artifacts/Artifacts";
 import { KindIcon, fmt } from "../components/bits";
-import type { Room } from "../types";
+import { eraOf, ERA_NAMES, type Room } from "../types";
 
 function N2ICorner({ r }: { r: Room }) {
   const { t, lang } = useApp();
@@ -48,7 +48,7 @@ function N2ICorner({ r }: { r: Room }) {
       <p className="n2i-label">{t(UI.n2iSubject)}</p>
       <blockquote className="n2i-theme">{lang === "en" ? `“${t(n.theme)}”` : `« ${t(n.theme)} »`}</blockquote>
       {n.original && lang !== "fr" && (
-        <p className="n2i-original" lang="fr">
+        <p className="n2i-original" lang="fr" dir="ltr">
           {n.original}
         </p>
       )}
@@ -137,6 +137,23 @@ export function RoomPage({ year }: { year: number }) {
     headingRef.current?.focus({ preventScroll: true });
   }, [year]);
 
+  // Exhibit frames lean toward the pointer, like a picture you tilt to catch the light.
+  const tilt = (e: RPointerEvent<HTMLElement>) => {
+    if (reduceMotion || e.pointerType !== "mouse") return;
+    const el = e.currentTarget;
+    const b = el.getBoundingClientRect();
+    const x = (e.clientX - b.left) / b.width - 0.5;
+    const y = (e.clientY - b.top) / b.height - 0.5;
+    el.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+    el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+    el.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(0)}%`);
+    el.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(0)}%`);
+  };
+  const untilt = (e: RPointerEvent<HTMLElement>) => {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  };
+
   const idx = ROOMS.findIndex((x) => x.year === year);
   const prev = ROOMS[idx - 1];
   const next = ROOMS[idx + 1];
@@ -188,7 +205,7 @@ export function RoomPage({ year }: { year: number }) {
   const aTitle = artifactTitle(r.artifact);
 
   return (
-    <article className={`room ${r.wing} ${r.twist ? "is-twist" : ""}`} style={vars}>
+    <article className={`room ${r.wing} ${r.twist ? "is-twist" : ""} era-${eraOf(r.year)}`} style={vars}>
       <Chronoscope year={r.year} />
       <AnimatePresence>
         {warp !== null && (
@@ -222,15 +239,18 @@ export function RoomPage({ year }: { year: number }) {
                   {r.wing === "past" ? <Archive size={12} aria-hidden /> : <Telescope size={12} aria-hidden />}
                   {r.wing === "past" ? t(UI.pastBadge) : t(UI.futureBadge)}
                 </span>
+                <span className="badge badge-era">{t(ERA_NAMES[eraOf(r.year)])}</span>
                 {r.twist && (
                   <span className="badge badge-twist" title={t(UI.twistHelp)}>
                     <Shuffle size={12} aria-hidden /> {t(UI.twist)}
                   </span>
                 )}
               </p>
-              <h1 ref={headingRef} tabIndex={-1} className="room-title" data-text={t(r.title)}>
+              <h1 ref={headingRef} tabIndex={-1} className="room-title">
                 <span className="room-year mono">{r.year}</span>
-                {t(r.title)}
+                <span className="room-title-text" data-text={t(r.title)}>
+                  {t(r.title)}
+                </span>
               </h1>
               <p className="room-tagline">{t(r.tagline)}</p>
             </div>
@@ -251,6 +271,8 @@ export function RoomPage({ year }: { year: number }) {
                 {r.exhibits.map((e, i) => (
                   <motion.li
                     key={i}
+                    onPointerMove={tilt}
+                    onPointerLeave={untilt}
                     className="exhibit"
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}

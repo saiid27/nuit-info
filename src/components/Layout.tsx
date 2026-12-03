@@ -8,6 +8,7 @@ import { Anomaly } from "../anomalies";
 import { Mascot } from "./Mascot";
 import { Pingu, startPingu } from "./Pingu";
 import { CommandPalette, openPalette } from "./CommandPalette";
+import { emit } from "../events";
 
 export function MemoryMeter() {
   const { t, memory: real } = useApp();
@@ -122,6 +123,16 @@ export function Layout({ current, children }: { current: string; children: React
   const { parts } = useRoute();
   const roomYear = parts[0] === "room" ? Number(parts[1]) : undefined;
   const futureRoom = roomYear !== undefined && roomYear > 2026;
+  useEffect(() => {
+    const on = () => emit({ type: "network", online: true });
+    const off = () => emit({ type: "network", online: false });
+    window.addEventListener("online", on);
+    window.addEventListener("offline", off);
+    return () => {
+      window.removeEventListener("online", on);
+      window.removeEventListener("offline", off);
+    };
+  }, []);
   const [open, setOpen] = useState(false);
   const nav = [
     { id: "", label: UI.navHall },

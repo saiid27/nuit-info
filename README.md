@@ -23,19 +23,54 @@ A prompt typed into an obscure AI threw you to 2046. You came back with one miss
   - quiz checkpoints award memory crystals
 - **Every room lists the stories that pass through it**, with links straight to that chapter.
 - **"Memory of the future" meter:** every room you visit saves a fragment.
+- **The architecture changes with time.** Each era borrows the web design of its years:
+  - **glossy Web 2.0** (2006–2010): silver bevelled frames, reflected titles
+  - **flat design** (2011–2016): solid blocks, long shadows
+  - **glass & neon** (2017–2026)
+  - **holographic** (2027–2046): iridescent rotating borders, scanlines, shimmering titles
+  - Exhibit frames also tilt toward the mouse and catch the light.
+- **Cinematic arrival**, once per session: a terminal types the prompt, an `int32` temporal overflow, a warp from 2026 to 2046, then the landing ("your memories are already fading"). Skippable with Esc; never shown with reduced motion.
+- **Live night clock:** during the 20th Night (3 Dec 16:39 → 4 Dec 08:01, Paris time), the Hall counts down to sunrise.
+- **Souvenir tickets:** at the end of each story, download a 1200×630 PNG of your ticket (tour, profile, your decisions on a 40-year line, crystals), or share it where the browser supports sharing files.
+- **Offline-first:** a service worker generated from the final bundle caches the whole museum on the first visit. If the network drops, Noctua reminds you of 2029's Great Silence: the museum keeps working.
+- **Installable** (web app manifest, icons), with a social preview image and a "temporal fault" screen instead of a blank page if anything crashes.
 - **Accessibility:**
   - French, English and Arabic (with right-to-left layout)
   - high contrast, text size, reduced motion (canvas animations stop)
   - keyboard navigation (← → between rooms and tour stops), screen-reader labels
 - **Privacy and sobriety:** no trackers, no server, no images. Progress is kept in `localStorage`.
 
-## Run
+## Run, test, deploy
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # static site in dist/ (hash routing, deployable anywhere)
+npm test         # content audit: 41 rooms, 11 tours, 46 decisions, 9 anomalies, every string in FR/EN/AR
+npm run build    # static site in dist/ (hash routing + offline service worker, deployable anywhere)
+npm run e2e      # 57 end-to-end checks on dist/ (needs Playwright + Chromium; axe-core optional)
 ```
+
+`npm run e2e` checks:
+- the intro, plus the Hall's spiral and ribbon
+- all 41 rooms in all 3 languages, including the right-to-left direction in Arabic
+- every interactive object (13 types)
+- keyboard navigation
+- all 9 anomalies and the case file
+- all 11 story tours played to their ending, with the ticket download
+- the mascot's controls and their persistence
+- Ctrl+K search
+- Pingu (key capture, fish, Esc)
+- **offline mode after a first visit**
+- no horizontal scroll at 375 px in Arabic
+- an **axe-core WCAG 2 A/AA scan** (no serious or critical issues)
+- no console errors
+
+The axe scan also passes in Arabic, in high contrast, and at 130 % text size with reduced motion.
+
+**Deploy.**
+- **Any static host** (Vercel, Netlify, Cloudflare Pages, GitHub Pages): build command `npm run build`, output folder `dist`. No rewrites are needed (hash routing, relative `base`).
+- **GitHub Pages:** the workflow is included (`.github/workflows/pages.yml`). It runs `npm test`, then builds and deploys on every push to `main`.
+- **Social previews:** set `SITE_URL=https://your-domain` at build time so the preview image has an absolute URL.
 
 Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space Grotesk / Cairo (OFL, bundled).
 
@@ -99,7 +134,7 @@ Platforms are re-read from the live DOM every few frames, so a different page is
 
 > ⚠️ **For the jury: please read this section only after you have explored the site**, to keep the discovery intact.
 
-**Concept.** Since the visitor came back from 2046, memories of the future have been leaking into the archive. **8 discreet anomalies** are part of the story. Clicking one (or pressing Enter on it) files it in a hidden **case file** (`#/anomalies`, linked discreetly in the footer as "⌁ Report an anomaly in reality"). The case file gives **one riddle-style clue per unfound anomaly**, plus an optional "reveal the place" button so the investigation stays accessible. The mascot can also give a random clue. Found anomalies glitch briefly so you can recognise them.
+**Concept.** Since the visitor came back from 2046, memories of the future have been leaking into the archive. **9 discreet anomalies** are part of the story. Clicking one (or pressing Enter on it) files it in a hidden **case file** (`#/anomalies`, linked discreetly in the footer as "⌁ Report an anomaly in reality"). The case file gives **one riddle-style clue per unfound anomaly**, plus an optional "reveal the place" button so the investigation stays accessible. The mascot can also give a random clue. Found anomalies glitch briefly so you can recognise them.
 
 | # | Where | The anomaly | Narrative intention |
 |---|---|---|---|
@@ -111,5 +146,6 @@ Platforms are re-read from the live DOM every few frames, so a different page is
 | 6 | About page, method cards | The cards are numbered **01, 02, 04**; 03 is missing | An erased memory, the one that would explain how you came back |
 | 7 | Footer, in rooms 2027–2046 | "Built during the Night of Info **2046**" instead of 2026 | In the future wing, the museum believes it already lives in the future |
 | 8 | Tour player timeline (every tour) | A faint extra dot sits **after 2046, in 2047**, beyond the last room | A memory not yet written, an invitation to write the next one |
+| 9 | Last stop of any story tour (after at least one decision) | The guide says "And as you told me in {year}: « … »" and quotes an option **you did not pick**. The logbook proves it | A false memory planted by the matrix; it rewards players who read their own story |
 
-None of them changes the historical facts of the Archive Wing. Each sits on top of the real content (an added chip, a status bar, the decorative background number, the meter, the numbering, the footer, the timeline). All 8 are listed in `src/anomalies.tsx`, and each is marked with an `Anomaly:` comment where it is placed in the code.
+None of them changes the historical facts of the Archive Wing. Each sits on top of the real content (an added chip, a status bar, the decorative background number, the meter, the numbering, the footer, the timeline). All 9 are listed in `src/anomalies.tsx`, and each is marked with an `Anomaly:` comment where it is placed in the code.
