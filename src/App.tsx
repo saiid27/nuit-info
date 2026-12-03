@@ -8,6 +8,7 @@ const MapPage = lazy(() => import("./pages/MapPage").then((m) => ({ default: m.M
 import { RoomPage } from "./pages/RoomPage";
 const ToursPage = lazy(() => import("./pages/Tours").then((m) => ({ default: m.ToursPage })));
 const TourPlayer = lazy(() => import("./pages/Tours").then((m) => ({ default: m.TourPlayer })));
+const Journey = lazy(() => import("./pages/Journey").then((m) => ({ default: m.Journey })));
 const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
 import { TOURS } from "./data/tours";
 import { UI } from "./i18n";
@@ -21,7 +22,7 @@ export function App() {
 
   useEffect(() => {
     if (page !== "room") window.scrollTo(0, 0);
-    if (page !== "room" && page !== "tour") emit({ type: "page", page: page ?? "" });
+    if (page !== "room" && page !== "tour" && page !== "voyage") emit({ type: "page", page: page ?? "" });
   }, [page, arg]);
 
   let content;
@@ -38,6 +39,7 @@ export function App() {
     content = tour ? <TourPlayer key={tour.id} tour={tour} step={Number(query.get("step") ?? -1)} /> : <ToursPage />;
   } else if (page === "about") content = <About />;
   else if (page === "anomalies") content = <AnomaliesPage />;
+  else if (page === "voyage") content = <Journey key={arg ?? ""} startYear={arg ? Number(arg) : undefined} />;
   else
     content = (
       <div className="page">
@@ -56,7 +58,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion={reduceMotion ? "always" : "never"}>
       <Layout current={current}>
-        <TimeFault key={page + (arg ?? "")}>
+        <TimeFault key={page ?? ""}>
           <Suspense fallback={<div className="page loading" aria-busy="true" />}>{content}</Suspense>
         </TimeFault>
       </Layout>

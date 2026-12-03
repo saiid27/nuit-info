@@ -58,6 +58,7 @@ function messageFor(e: AppEvent): Msg | null {
       if (e.page === "") return { p: 2, text: T("Bienvenue au musée ! Astuce : Ctrl+K vous emmène n'importe où dans le temps.", "Welcome to the museum! Tip: Ctrl+K takes you anywhere in time.", "مرحبًا بك في المتحف! نصيحة: Ctrl+K يأخذك إلى أي مكان في الزمن."), actions: ["palette", "surprise"] };
       if (e.page === "map") return { p: 2, text: T("Les portes entourées sont celles que vous avez visitées. Je vous emmène à la suivante ?", "Outlined doors are the ones you've visited. Shall I take you to the next one?", "الأبواب المحاطة هي التي زرتها. هل آخذك إلى التالي؟"), actions: ["nextRoom"] };
       if (e.page === "tours") return { p: 2, text: T("Chaque visite est une histoire : vos choix changent la fin. « Soleils du Sud » est un bon début.", "Each tour is a story: your choices change the ending. \"Suns of the South\" is a good start.", "كل جولة قصة: اختياراتك تغيّر النهاية. «شموس الجنوب» بداية جيدة.") };
+      if (e.page === "voyage") return { p: 2, text: T("Bienvenue dans le tunnel du temps ! Défilez pour voyager, Espace pour le pilote automatique, Entrée pour entrer dans une salle.", "Welcome to the time tunnel! Scroll to travel, Space for autopilot, Enter to step into a room.", "مرحبًا بك في نفق الزمن! مرّر للسفر، والمسافة للقيادة التلقائية، وEnter لدخول قاعة.") };
       if (e.page === "anomalies") return { p: 2, text: T("Le dossier ! Chaque indice correspond à un détail discret quelque part dans le musée.", "The case file! Each clue points to a discreet detail somewhere in the museum.", "الملف! كل دليل يشير إلى تفصيل خفي في مكان ما من المتحف.") };
       return null;
     case "roomEnter":
@@ -83,6 +84,8 @@ function messageFor(e: AppEvent): Msg | null {
             : T(`Anomalie ${e.n}/${e.total} consignée ! Quelque chose cloche dans la réalité…`, `Anomaly ${e.n}/${e.total} filed! Something is wrong with reality…`, `تم تسجيل الشذوذ ${e.n}/${e.total}! هناك خلل ما في الواقع…`),
         actions: ["dossier"],
       };
+    case "travel":
+      return null;
     case "network":
       return e.online
         ? { p: 2, text: T("Le réseau est revenu. Fin du Grand Silence !", "The network is back. The Great Silence is over!", "عادت الشبكة. انتهى الصمت الكبير!") }

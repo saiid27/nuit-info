@@ -47,7 +47,7 @@ npm install
 npm run dev      # http://localhost:5173
 npm test         # content audit: 41 rooms, 11 tours, 46 decisions, 9 anomalies, every string in FR/EN/AR
 npm run build    # static site in dist/ (hash routing + offline service worker, deployable anywhere)
-npm run e2e      # 57 end-to-end checks on dist/ (needs Playwright + Chromium; axe-core optional)
+npm run e2e      # 64 end-to-end checks on dist/ (needs Playwright + Chromium; axe-core optional)
 ```
 
 `npm run e2e` checks:
@@ -84,6 +84,15 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 - `src/i18n.ts`: interface text in FR / EN / AR
 
 ## Navigating the museum
+
+- **The Journey** (`#/voyage`, the museum's main door): a real-time 3D time tunnel (three.js, loaded only when needed).
+  - **One gate per year**, in its room's colours and its era's shape: round rings for Web 2.0, square frames for flat design, hexagons for neon, double rotating arcs for the holographic future.
+  - **The 2026 portal** is a large golden ring with a swirling vortex.
+  - **Speed lines** stretch as you accelerate, the background colour shifts with each year, and twist gates flicker.
+  - **To travel**, scroll, drag, swipe, use ← → (one year), PageUp/PageDown (five years) or Home/End, or press **Space** for the autopilot, which flies year by year and pauses at each gate.
+  - **Enter** steps into the current year's room. An accessible slider covers the whole timeline.
+  - **Fallback:** if WebGL is unavailable, you are pointed to the museum map.
+- **Every change of year is a flight.** Moving from one room to another (next/previous, the chronoscope, Ctrl+K) or between two stops of a story tour flies you through every year in between, then dissolves into the destination. The flight is purely visual (clicks go through it), Esc lands immediately, it never lasts more than 2 s, and it is disabled with reduced motion.
 
 - **Spiral of time** (Hall): the 41 rooms on a spiral, with 2006 at the centre, the golden 2026 portal halfway out and the future wing in dotted circles. Hover or tab over it, then step into a year.
 - **Chronoscope:** a slim bar under the header in every room, one tick per year. Click any tick to jump there.

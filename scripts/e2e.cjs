@@ -76,6 +76,28 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   check("hall: ribbon has 41 doors", (await p.locator(".ribbon-door").count()) === 41);
   await shot(p, "hall.png", true);
 
+  // ── The journey (3D time tunnel)
+  await p.goto(BASE + "#/voyage");
+  await wait(p, 2500);
+  const jy = async () => (await p.locator(".journey-year").innerText()).trim();
+  check("journey: tunnel canvas renders", await p.evaluate(() => !!document.querySelector(".journey-canvas")?.getAttribute("data-engine")));
+  await p.locator("body").click({ position: { x: 700, y: 500 } });
+  await p.keyboard.press("ArrowRight");
+  await p.keyboard.press("ArrowRight");
+  await wait(p, 2500);
+  check("journey: → flies forward year by year", (await jy()) === "2008", await jy());
+  await p.locator(".journey-range input").fill("20");
+  await wait(p, 3000);
+  check("journey: slider flies to 2026", (await jy()) === "2026", await jy());
+  await p.locator(".journey-enter").click();
+  await wait(p, 900);
+  check("journey: step into the room", p.url().endsWith("room/2026"));
+  await p.locator('.chrono a[href$="room/2030"]').click();
+  await wait(p, 300);
+  check("room change triggers a flight", await p.locator(".flight.is-on").count());
+  await wait(p, 2300);
+  check("flight lands and clears", (await p.locator(".flight.is-on").count()) === 0 && p.url().endsWith("room/2030"));
+
   // ── Every room, every language
   for (const lang of ["fr", "en", "ar"]) {
     await p.evaluate((l) => {
@@ -328,7 +350,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   // ── Accessibility (axe-core)
   if (axeSource) {
     const a = await newPage();
-    for (const h of ["", "map", "room/2016", "room/2033", "tours", "tour/health?step=1", "about", "anomalies"]) {
+    for (const h of ["", "voyage", "map", "room/2016", "room/2033", "tours", "tour/health?step=1", "about", "anomalies"]) {
       await a.goto(BASE + "#/" + h);
       await wait(a, 1200);
       await a.addScriptTag({ content: axeSource });

@@ -3557,3 +3557,189 @@ kbd {
   font-feature-settings: "tnum";
   letter-spacing: 0;
 }
+
+/* ═════════════════════ the journey (3D time tunnel) ═════════════════════ */
+.journey {
+  position: relative;
+  height: calc(100vh - 62px);
+  height: calc(100dvh - 62px);
+  min-height: 520px;
+  overflow: hidden;
+  background: #05071a;
+  color: var(--ink);
+}
+@media (max-width: 820px) {
+  .journey {
+    height: calc(100dvh - 108px);
+  }
+}
+.footer.is-hidden {
+  display: none;
+}
+.journey-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.journey-canvas:active {
+  cursor: grabbing;
+}
+.journey-hud {
+  position: absolute;
+  top: clamp(16px, 4vh, 40px);
+  inset-inline-start: var(--gutter);
+  max-width: min(520px, calc(100% - 2 * var(--gutter)));
+  pointer-events: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+.journey-hud a,
+.journey-hud button {
+  pointer-events: auto;
+}
+.journey-year {
+  margin: 0;
+  font-size: clamp(3.4rem, 10vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--a);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--a) 60%, transparent);
+}
+.journey-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+.journey-badges .badge {
+  margin: 0;
+}
+.journey-title {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  margin: 0 0 6px;
+}
+.journey-tagline {
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  opacity: 0.9;
+}
+.journey-enter {
+  margin-top: 6px;
+}
+.journey-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  translate: -50% 0;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  animation: hint-pulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (max-width: 600px) {
+  .journey-hint {
+    white-space: normal;
+    width: calc(100% - 32px);
+    text-align: center;
+    justify-content: center;
+  }
+}
+.journey-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(5, 7, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  width: min(720px, calc(100% - 32px));
+}
+.journey-range {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+[dir="rtl"] .journey-range input {
+  direction: rtl;
+}
+@media (max-width: 560px) {
+  .journey-range .mono {
+    display: none;
+  }
+  .journey-controls .btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+  }
+}
+.journey-loading,
+.journey-fail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 14px;
+  text-align: center;
+  color: #7ef9ff;
+}
+
+/* flight overlay between rooms and tour stops */
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+  pointer-events: none;
+}
+.flight.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.12s ease;
+}
+.flight-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.flight-year {
+  position: absolute;
+  left: 50%;
+  bottom: 12vh;
+  translate: -50% 0;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(126, 249, 255, 0.8);
+}
+@media (max-width: 600px) {
+  .mascot.on-tour {
+    top: auto;
+    bottom: 160px;
+    flex-direction: column;
+  }
+  .mascot.on-tour .mascot-btn {
+    width: 48px;
+    height: 48px;
+  }
+}

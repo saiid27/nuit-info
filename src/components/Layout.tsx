@@ -9,6 +9,7 @@ import { Mascot } from "./Mascot";
 import { Pingu, startPingu } from "./Pingu";
 import { CommandPalette, openPalette } from "./CommandPalette";
 import { emit } from "../events";
+import { FlightLayer } from "./FlightLayer";
 
 export function MemoryMeter() {
   const { t, memory: real } = useApp();
@@ -136,6 +137,7 @@ export function Layout({ current, children }: { current: string; children: React
   const [open, setOpen] = useState(false);
   const nav = [
     { id: "", label: UI.navHall },
+    { id: "voyage", label: UI.navVoyage },
     { id: "map", label: UI.navMap },
     { id: "tours", label: UI.navTours },
     { id: "about", label: UI.navAbout },
@@ -182,7 +184,7 @@ export function Layout({ current, children }: { current: string; children: React
       <main id="main" tabIndex={-1}>
         {children}
       </main>
-      <footer className="footer">
+      <footer className={`footer ${current === "voyage" ? "is-hidden" : ""}`}>
         <p>
           <strong>{t(UI.brand)}</strong> · {t(UI.brandSub)}
         </p>
@@ -208,9 +210,10 @@ export function Layout({ current, children }: { current: string; children: React
           </button>
         </p>
       </footer>
-      <Mascot year={roomYear} onTour={parts[0] === "tour"} />
+      <Mascot year={roomYear} onTour={parts[0] === "tour" || parts[0] === "voyage"} />
       <Pingu />
       <CommandPalette />
+      <FlightLayer />
       <AnimatePresence>{open && <SettingsPanel onClose={() => setOpen(false)} />}</AnimatePresence>
     </>
   );

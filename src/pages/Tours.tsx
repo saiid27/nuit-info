@@ -316,6 +316,13 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
   useEffect(() => {
     if (step === 0) emit({ type: "tourStart", id: tour.id });
   }, [step, tour.id]);
+  // Between two stops, fly through the years that separate them.
+  const lastYear = useRef<number | null>(null);
+  useEffect(() => {
+    if (atStart || atEnd) return;
+    if (lastYear.current !== null && lastYear.current !== stop.year) emit({ type: "travel", from: lastYear.current, to: stop.year });
+    lastYear.current = stop.year;
+  }, [stop.year, atStart, atEnd]);
 
   const forward = () => {
     if (needsChoice) emit({ type: "blocked", reason: "choice" });

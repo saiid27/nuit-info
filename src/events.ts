@@ -9,7 +9,9 @@ export type AppEvent =
   | { type: "tourEnd"; id: string }
   | { type: "anomaly"; n: number; total: number }
   | { type: "pingu"; state: "start" | "win" | "quit" }
-  | { type: "network"; online: boolean };
+  | { type: "network"; online: boolean }
+  /** Fly through the tunnel from one year to another (room or tour change). */
+  | { type: "travel"; from: number; to: number };
 
 type Fn = (e: AppEvent) => void;
 const subs = new Set<Fn>();

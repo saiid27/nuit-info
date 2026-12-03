@@ -126,7 +126,7 @@ export function Hall() {
           </motion.p>
           <TypedPrompt />
           <div className="row gap wrap">
-            <a className="btn btn-accent btn-lg" href={href("room/2006")}>
+            <a className="btn btn-accent btn-lg" href={href("voyage")}>
               {t(UI.enter)} <ArrowRight size={18} aria-hidden className="flip-rtl" />
             </a>
             <a className="btn btn-ghost btn-lg" href={href("tours")}>

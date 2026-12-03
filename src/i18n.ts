@@ -43,6 +43,7 @@ export const UI = {
   ),
   skip: T("Aller au contenu", "Skip to content", "انتقل إلى المحتوى"),
   navHall: T("Hall", "Hall", "البهو"),
+  navVoyage: T("Le Voyage", "The Journey", "الرحلة"),
   navMap: T("Plan du musée", "Museum map", "خريطة المتحف"),
   navTours: T("Visites", "Tours", "الجولات"),
   navAbout: T("À propos", "About", "حول المتحف"),
