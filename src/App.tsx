@@ -30,7 +30,7 @@ export function App() {
   if (!page) content = <Hall />;
   else if (page === "map") content = <MapPage />;
   else if (page === "room") {
-    content = <RoomPage year={Number(arg)} />;
+    content = <RoomPage year={Number(arg)} focus={query.get("ex") !== null ? Number(query.get("ex")) : undefined} />;
     current = "map";
   } else if (page === "tours") content = <ToursPage />;
   else if (page === "tour") {

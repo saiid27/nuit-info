@@ -88,6 +88,8 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 - **The Journey** (`#/voyage`, the museum's main door): a real-time 3D time tunnel (three.js, loaded only when needed).
   - **One gate per year**, in its room's colours and its era's shape: round rings for Web 2.0, square frames for flat design, hexagons for neon, double rotating arcs for the holographic future.
   - **The 2026 portal** is a large golden ring with a swirling vortex.
+  - **Every portal is alive:** a translucent energy membrane swirls inside it and brightens as you approach, glowing particles orbit its rim, and era details decorate it (a glossy highlight arc, flat corner blocks, a second neon hexagon, holographic arcs). A Nuit de l'Info plaque hangs under each gate with its edition number and participant count; future editions are marked as imagined.
+  - **Floating relics from that year's history** drift and bob around each gate, one per exhibit: the 2007 iPhone 📱, the cat 🐱 AlexNet learned to see, the go stone ⚫ of move 37, the M87* black hole 🕳️, Apophis ☄️, the footprint on Mars 👣, and more (`src/data/relics.ts`). Hover or tap one to read its story; click it to land in its room, scrolled to that exhibit, which glows. The same relics are listed as buttons in the info panel for keyboard and screen-reader users.
   - **Speed lines** stretch as you accelerate, the background colour shifts with each year, and twist gates flicker.
   - **To travel**, scroll, drag, swipe, use ← → (one year), PageUp/PageDown (five years) or Home/End, or press **Space** for the autopilot, which flies year by year and pauses at each gate.
   - **Enter** steps into the current year's room. An accessible slider covers the whole timeline.

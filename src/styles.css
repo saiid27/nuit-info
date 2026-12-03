@@ -3743,3 +3743,88 @@ kbd {
     height: 48px;
   }
 }
+
+/* relics */
+.journey-relics {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+.relic-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--a) 50%, transparent);
+  background: rgba(5, 7, 26, 0.65);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-shadow: none;
+  transition: transform 0.15s, background 0.2s;
+}
+.relic-chip span {
+  font-size: 1.05rem;
+}
+.relic-chip:hover,
+.relic-chip.is-hot {
+  background: color-mix(in srgb, var(--a) 30%, rgba(5, 7, 26, 0.8));
+  transform: translateY(-2px);
+}
+.relic-card {
+  position: absolute;
+  inset-inline-end: var(--gutter);
+  bottom: 110px;
+  width: min(340px, calc(100% - 32px));
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(5, 7, 26, 0.86);
+  border: 1px solid var(--a);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--a) 25%, transparent);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+.relic-card h3 {
+  font-size: 1.25rem;
+  margin: 4px 0 6px;
+}
+.relic-card p {
+  font-size: 0.9rem;
+  margin: 0 0 6px;
+}
+.relic-card-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--a);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+.relic-card-emoji {
+  font-size: 1.8rem;
+}
+@media (max-width: 700px) {
+  .relic-card {
+    top: auto;
+    bottom: 150px;
+  }
+  .journey-relics {
+    display: none;
+  }
+}
+.relic-inline {
+  font-size: 0.95em;
+}
+.exhibit.is-focus {
+  box-shadow: 0 0 0 3px var(--a), 0 0 60px color-mix(in srgb, var(--a) 60%, transparent);
+  transition: box-shadow 0.4s;
+}
+.exhibit h3:focus {
+  outline: none;
+}

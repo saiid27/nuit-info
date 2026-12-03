@@ -7,7 +7,9 @@ import { go, href } from "../router";
 import { ROOMS } from "../data/rooms";
 import { emit, game } from "../events";
 import { ERA_NAMES, eraOf, T } from "../types";
-import type { TimeTunnel } from "../scenes/tunnel";
+import type { TimeTunnel, RelicHit } from "../scenes/tunnel";
+import { RELICS } from "../data/relics";
+import { KindIcon } from "../components/bits";
 
 const J = {
   title: T("Le Voyage", "The Journey", "الرحلة"),
@@ -20,6 +22,8 @@ const J = {
   pause: T("Pause", "Pause", "إيقاف مؤقت"),
   enter: T("Entrer dans", "Step into", "ادخل إلى"),
   slider: T("Année de destination", "Destination year", "سنة الوصول"),
+  relics: T("Objets flottants de cette année", "Floating objects from this year", "أشياء طافية من هذه السنة"),
+  open: T("Cliquez pour voir l'œuvre", "Click to see the exhibit", "انقر لرؤية المعروض"),
   loading: T("Ouverture du tunnel temporel…", "Opening the time tunnel…", "فتح النفق الزمني…"),
   noGl: T(
     "Votre navigateur ne peut pas afficher le tunnel 3D. Le plan du musée vous attend.",
@@ -37,6 +41,8 @@ export function Journey({ startYear }: { startYear?: number }) {
   const [failed, setFailed] = useState(false);
   const [auto, setAuto] = useState(false);
   const [moved, setMoved] = useState(false);
+  const [hover, setHover] = useState<RelicHit | null>(null);
+  const openRelic = (h: RelicHit) => go(`room/${h.year}?ex=${h.exhibit}`);
   const idx = Math.round(pos);
   const room = ROOMS[idx];
   const startIdx = Math.max(0, ROOMS.findIndex((r) => r.year === (startYear ?? 2006)));
@@ -48,7 +54,7 @@ export function Journey({ startYear }: { startYear?: number }) {
       .then(({ TimeTunnel }) => {
         if (disposed || !canvas.current) return;
         try {
-          const tn = new TimeTunnel(canvas.current, { rooms: ROOMS, lang, reduceMotion, onMove: (p) => setPos(p) });
+          const tn = new TimeTunnel(canvas.current, { rooms: ROOMS, lang, reduceMotion, shift: lang === "ar" ? -0.14 : 0.14, onMove: (p) => setPos(p) });
           tunnel.current = tn;
           // arrive from a little before the start, as if landing
           tn.jumpTo(Math.max(0, startIdx - (reduceMotion ? 0 : 1.6)));
@@ -98,22 +104,40 @@ export function Journey({ startYear }: { startYear?: number }) {
       tn.setTarget(tn.target + (e.deltaY + e.deltaX) * 0.0045);
       snap();
     };
-    let drag: { x: number; y: number; t0: number } | null = null;
+    let drag: { x: number; y: number; t0: number; moved: boolean } | null = null;
+    const ndc = (e: PointerEvent) => {
+      const b = el.getBoundingClientRect();
+      return [((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1] as const;
+    };
     const down = (e: PointerEvent) => {
-      drag = { x: e.clientX, y: e.clientY, t0: tunnel.current?.target ?? 0 };
+      drag = { x: e.clientX, y: e.clientY, t0: tunnel.current?.target ?? 0, moved: false };
       el.setPointerCapture(e.pointerId);
     };
     const move = (e: PointerEvent) => {
+      if (!drag && tunnel.current) {
+        const h = tunnel.current.pick(...ndc(e));
+        setHover((o) => (o?.year === h?.year && o?.exhibit === h?.exhibit ? o : h));
+        el.style.cursor = h ? "pointer" : "";
+        return;
+      }
       if (!drag || !tunnel.current) return;
+      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+      if (!drag.moved) return;
       setMoved(true);
       setAuto(false);
       const dy = drag.y - e.clientY;
       const dx = (drag.x - e.clientX) * (lang === "ar" ? -1 : 1);
       tunnel.current.setTarget(drag.t0 + (Math.abs(dy) > Math.abs(dx) ? dy : dx) / 90);
     };
-    const up = () => {
+    const up = (e: PointerEvent) => {
+      const tap = drag && !drag.moved;
       drag = null;
       snap();
+      // a tap (no drag) on a relic opens its exhibit
+      if (tap && tunnel.current) {
+        const h = tunnel.current.pick(...ndc(e));
+        if (h) openRelic(h);
+      }
     };
     el.addEventListener("wheel", wheel, { passive: false });
     el.addEventListener("pointerdown", down);
@@ -203,7 +227,44 @@ export function Journey({ startYear }: { startYear?: number }) {
         <a className="btn btn-accent journey-enter" href={href(`room/${room.year}`)}>
           <DoorOpen size={18} aria-hidden /> {t(J.enter)} {room.year}
         </a>
+        <ul className="journey-relics" aria-label={t(J.relics)}>
+          {room.exhibits.map((ex, k) => (
+            <li key={`${room.year}-${k}`}>
+              <button
+                className={`relic-chip ${hover?.year === room.year && hover.exhibit === k ? "is-hot" : ""}`}
+                onClick={() => openRelic({ year: room.year, exhibit: k })}
+                onMouseEnter={() => setHover({ year: room.year, exhibit: k })}
+                onMouseLeave={() => setHover(null)}
+                onFocus={() => setHover({ year: room.year, exhibit: k })}
+                onBlur={() => setHover(null)}
+              >
+                <span aria-hidden>{RELICS[room.year]?.[k]}</span> {t(ex.title)}
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
+
+      <AnimatePresence>
+        {hover && (() => {
+          const r = ROOMS.find((x) => x.year === hover.year);
+          const ex = r?.exhibits[hover.exhibit];
+          if (!r || !ex) return null;
+          return (
+            <motion.aside key={`${hover.year}-${hover.exhibit}`} className="relic-card" style={{ ["--a" as string]: r.palette.accent }} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="status">
+              <p className="relic-card-kind">
+                <span className="relic-card-emoji" aria-hidden>
+                  {RELICS[r.year]?.[hover.exhibit]}
+                </span>
+                <KindIcon kind={ex.kind} /> {t(UI.kinds[ex.kind])} · <span className="mono">{r.year}</span>
+              </p>
+              <h3>{t(ex.title)}</h3>
+              <p>{t(ex.text)}</p>
+              <p className="muted small">{t(J.open)}</p>
+            </motion.aside>
+          );
+        })()}
+      </AnimatePresence>
 
       {!moved && ready && (
         <p className="journey-hint">

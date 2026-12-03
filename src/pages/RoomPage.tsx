@@ -8,6 +8,7 @@ import { ROOMS, roomByYear } from "../data/rooms";
 import { toursThrough } from "../data/tours";
 import { TourIcon } from "../components/bits";
 import { Chronoscope } from "../components/Chronoscope";
+import { RELICS } from "../data/relics";
 import { Anomaly } from "../anomalies";
 import { emit, game } from "../events";
 import { formatDate, formatNight } from "../i18n";
@@ -103,7 +104,7 @@ function N2ICorner({ r }: { r: Room }) {
 
 const ordinal = (n: number) => (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
 
-export function RoomPage({ year }: { year: number }) {
+export function RoomPage({ year, focus }: { year: number; focus?: number }) {
   const { t, lang, reduceMotion, visit, visited, addCrystal } = useApp();
   const r = roomByYear(year);
   const [toast, setToast] = useState(false);
@@ -131,9 +132,21 @@ export function RoomPage({ year }: { year: number }) {
   }, [year]);
 
   useEffect(() => {
+    if (focus !== undefined) {
+      // arriving from a floating relic: go straight to its exhibit and make it glow
+      const id = setTimeout(() => {
+        const el = document.getElementById(`ex-${focus}`);
+        el?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        el?.classList.add("is-focus");
+        (el?.querySelector("h3") as HTMLElement | null)?.focus({ preventScroll: true });
+        setTimeout(() => el?.classList.remove("is-focus"), 2600);
+      }, reduceMotion ? 50 : 900);
+      return () => clearTimeout(id);
+    }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     headingRef.current?.focus({ preventScroll: true });
-  }, [year]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [year, focus]);
 
   // Exhibit frames lean toward the pointer, like a picture you tilt to catch the light.
   const tilt = (e: RPointerEvent<HTMLElement>) => {
@@ -261,6 +274,7 @@ export function RoomPage({ year }: { year: number }) {
                 {r.exhibits.map((e, i) => (
                   <motion.li
                     key={i}
+                    id={`ex-${i}`}
                     onPointerMove={tilt}
                     onPointerLeave={untilt}
                     className="exhibit"
@@ -273,7 +287,12 @@ export function RoomPage({ year }: { year: number }) {
                         <KindIcon kind={e.kind} /> {t(UI.kinds[e.kind])}
                         {e.date && <span className="mono exhibit-date">{formatDate(e.date, lang)}</span>}
                       </p>
-                      <h3>{t(e.title)}</h3>
+                      <h3 tabIndex={-1}>
+                        <span className="relic-inline" aria-hidden>
+                          {RELICS[r.year]?.[i]}
+                        </span>{" "}
+                        {t(e.title)}
+                      </h3>
                       <p>{t(e.text)}</p>
                     </div>
                   </motion.li>
