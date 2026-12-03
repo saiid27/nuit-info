@@ -390,9 +390,9 @@ export const TOURS_2: Tour[] = [
       {
         year: 2040,
         text: T(
-          "Sur Mars, la capitaine Yara prononce les premiers mots en arabe, en français puis en anglais. Ce jour-là, à Rabat, j'avais 16 ans. J'ai choisi l'astrophysique.",
-          "On Mars, Captain Yara speaks the first words in Arabic, French and then English. That day in Rabat I was 16. I chose astrophysics.",
-          "على المريخ، تنطق القبطانة يارا الكلمات الأولى بالعربية ثم الفرنسية ثم الإنجليزية. في ذلك اليوم كنت في السادسة عشرة في الرباط. واخترتُ الفيزياء الفلكية.",
+          "Sur Mars, la capitaine Yara prononce les premiers mots en arabe, en français puis en anglais. Ce jour-là, à Rabat, j'ai donné mon premier cours d'astrophysique devant l'écran géant.",
+          "On Mars, Captain Yara speaks the first words in Arabic, French and then English. That day in Rabat, I gave my first astrophysics lecture in front of the giant screen.",
+          "على المريخ، تنطق القبطانة يارا الكلمات الأولى بالعربية ثم الفرنسية ثم الإنجليزية. في ذلك اليوم، في الرباط، ألقيتُ أول محاضرة لي في الفيزياء الفلكية أمام الشاشة العملاقة.",
         ),
         choice: C(
           T("Une élève vous dit : « Les sciences, ce n'est pas pour moi. » Vous répondez…", "A pupil tells you: \"Science isn't for me.\" You answer…", "تقول لك تلميذة: «العلوم ليست لي.» تجيب…"),

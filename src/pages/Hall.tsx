@@ -8,6 +8,10 @@ import { ROOMS } from "../data/rooms";
 import { TOURS } from "../data/tours";
 import { Scene } from "../scenes/Scene";
 import { TourIcon } from "../components/bits";
+import { Spiral } from "../components/Spiral";
+import { Anomaly } from "../anomalies";
+import { Shuffle } from "lucide-react";
+import { T } from "../types";
 import type { Palette } from "../types";
 
 const HALL_PALETTE: Palette = { bg: ["#05071a", "#101a4d"], accent: "#ffd23f", accent2: "#7ef9ff", ink: "#fffbea" };
@@ -48,7 +52,14 @@ function TimeRibbon() {
               className={`ribbon-door ${visited.includes(r.year) ? "is-visited" : ""} ${r.wing}`}
               title={`${r.year} · ${t(r.title)}`}
             >
-              <span className="mono">{r.year}</span>
+              {r.year === 2020 ? (
+                // Anomaly: the letter O replaces the zeros of the lockdown year.
+                <span className="mono" onClick={(e) => e.preventDefault()}>
+                  <Anomaly id="2o2o" label="2O2O">2O2O</Anomaly>
+                </span>
+              ) : (
+                <span className="mono">{r.year}</span>
+              )}
               <span className="ribbon-title">{t(r.title)}</span>
             </a>
           </li>
@@ -86,8 +97,29 @@ export function Hall() {
             <a className="btn btn-ghost btn-lg" href={href("tours")}>
               {t(UI.startTour)}
             </a>
+            <a className="btn btn-ghost btn-lg" href={href(`room/${ROOMS[Math.floor(Math.random() * ROOMS.length)].year}`)}>
+              <Shuffle size={18} aria-hidden /> {t(T("Surprenez-moi", "Surprise me", "فاجئني"))}
+            </a>
           </div>
         </div>
+      </section>
+
+      <section className="section spiral-section">
+        <div className="spiral-intro">
+          <p className="eyebrow">{t(T("Plan vivant", "Living map", "خريطة حيّة"))}</p>
+          <h2 className="section-title">{t(T("La spirale du temps", "The spiral of time", "دوّامة الزمن"))}</h2>
+          <p className="lead">
+            {t(
+              T(
+                "Le musée s'enroule autour de 2006, la veille de la première Nuit. Chaque point est une salle ; plus on s'éloigne du centre, plus on avance dans le temps. Le portail doré de 2026 sépare l'archive des souvenirs du futur, en pointillés.",
+                "The museum coils around 2006, the eve of the first Night. Each dot is a room; the further from the centre, the further in time. The golden 2026 portal separates the archive from the dotted future memories.",
+                "يلتفّ المتحف حول 2006، عشية الليلة الأولى. كل نقطة قاعة؛ وكلما ابتعدت عن المركز تقدّمت في الزمن. تفصل بوابة 2026 الذهبية الأرشيف عن ذكريات المستقبل المنقّطة.",
+              ),
+            )}
+          </p>
+          <p className="muted small">{t(T("Astuce : Ctrl+K pour chercher une année ou un mot.", "Tip: Ctrl+K to search a year or a word.", "نصيحة: Ctrl+K للبحث عن سنة أو كلمة."))}</p>
+        </div>
+        <Spiral />
       </section>
 
       <section className="section">

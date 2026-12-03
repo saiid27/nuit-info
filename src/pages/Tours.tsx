@@ -10,6 +10,8 @@ import { TRAITS, ARCHETYPE_LABEL, BALANCED } from "../data/endings";
 import { Scene } from "../scenes/Scene";
 import { TourIcon } from "../components/bits";
 import { T, type L, type Tour, type TourStop, type Trait } from "../types";
+import { emit, game } from "../events";
+import { Anomaly } from "../anomalies";
 
 const S = {
   choose: T("Choisissez pour continuer l'histoire", "Choose to continue the story", "اختر لتواصل القصة"),
@@ -304,21 +306,32 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
 
   useEffect(() => setTextDone(reduceMotion), [step, reduceMotion]);
   useEffect(() => {
-    if (atEnd) finishTour(tour.id);
+    if (atEnd) {
+      finishTour(tour.id);
+      emit({ type: "tourEnd", id: tour.id });
+    }
   }, [atEnd, finishTour, tour.id]);
+  useEffect(() => {
+    if (step === 0) emit({ type: "tourStart", id: tour.id });
+  }, [step, tour.id]);
+
+  const forward = () => {
+    if (needsChoice) emit({ type: "blocked", reason: "choice" });
+    else if (!atEnd) goStep(step + 1);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement).closest("input, textarea")) return;
+      if (game.active || (e.target as HTMLElement).closest("input, textarea")) return;
       const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
       const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
-      if (e.key === fwd && !atEnd && !needsChoice) goStep(step + 1);
+      if (e.key === fwd) forward();
       if (e.key === back && step > -1) goStep(step - 1);
       if (e.key === "Escape") go("tours");
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, atEnd, goStep, lang, needsChoice]);
+  });
 
   useEffect(() => {
     liveRef.current?.focus({ preventScroll: true });
@@ -370,6 +383,12 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
           </li>
         ))}
         <li className="track-portal" style={{ insetInlineStart: "50%" }} aria-hidden />
+        {/* Anomaly: a year beyond the museum's last room. */}
+        <li className="track-ghost" style={{ insetInlineStart: "102.5%" }}>
+          <Anomaly id="2047" label="2047">
+            <span className="track-ghost-dot" />
+          </Anomaly>
+        </li>
       </ol>
 
       <div className="player-body">
@@ -506,7 +525,7 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
           <span className="muted small hide-sm" aria-live="polite">
             {needsChoice && textDone ? t(S.choose) : t(UI.keyboard)}
           </span>
-          <button className="btn btn-accent" disabled={atEnd || needsChoice} onClick={() => goStep(step + 1)}>
+          <button className={`btn btn-accent ${needsChoice ? "is-waiting" : ""}`} disabled={atEnd} aria-disabled={needsChoice} onClick={forward}>
             {t(UI.next)} <ArrowRight size={18} aria-hidden className="flip-rtl" />
           </button>
         </div>

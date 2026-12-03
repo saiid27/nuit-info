@@ -1,10 +1,18 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { L, Lang } from "./types";
 import { ROOMS } from "./data/rooms";
 
-type Settings = { lang: Lang; reduceMotion: boolean; contrast: boolean; textScale: number };
+/** Mascot chattiness: 0 silent, 1 discreet, 2 normal, 3 chatty. */
+type Settings = { lang: Lang; reduceMotion: boolean; contrast: boolean; textScale: number; mascotLevel: number; clippy: boolean; mascotMin: boolean };
 /** story[tourId][step] = index of the option picked at that step. */
-type Progress = { visited: number[]; crystals: number; tours: string[]; pledge: string; story: Record<string, Record<number, number>> };
+type Progress = {
+  visited: number[];
+  crystals: number;
+  tours: string[];
+  pledge: string;
+  story: Record<string, Record<number, number>>;
+  anomalies: string[];
+};
 
 type Ctx = Settings &
   Progress & {
@@ -16,6 +24,7 @@ type Ctx = Settings &
     savePledge: (s: string) => void;
     choose: (tour: string, step: number, option: number) => void;
     resetStory: (tour: string) => void;
+    findAnomaly: (id: string) => boolean;
     memory: number;
   };
 
@@ -53,6 +62,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     reduceMotion: saved.reduceMotion ?? prefersReduced(),
     contrast: saved.contrast ?? false,
     textScale: saved.textScale ?? 1,
+    mascotLevel: saved.mascotLevel ?? 2,
+    clippy: saved.clippy ?? false,
+    mascotMin: saved.mascotMin ?? false,
   });
   const [progress, setProgress] = useState<Progress>({
     visited: saved.visited ?? [],
@@ -60,6 +72,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     tours: saved.tours ?? [],
     pledge: saved.pledge ?? "",
     story: saved.story ?? {},
+    anomalies: saved.anomalies ?? [],
   });
 
   useEffect(() => {
@@ -98,11 +111,20 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     [],
   );
   const resetStory = useCallback((tour: string) => setProgress((p) => ({ ...p, story: { ...p.story, [tour]: {} } })), []);
+  const anomaliesRef = useRef(progress.anomalies);
+  anomaliesRef.current = progress.anomalies;
+  /** Returns true when the anomaly was not known yet. */
+  const findAnomaly = useCallback((id: string) => {
+    if (anomaliesRef.current.includes(id)) return false;
+    anomaliesRef.current = [...anomaliesRef.current, id];
+    setProgress((p) => (p.anomalies.includes(id) ? p : { ...p, anomalies: [...p.anomalies, id] }));
+    return true;
+  }, []);
 
   // Memory starts at 12 % (what you remember on arrival) and each room restores a share of the rest.
   const memory = Math.min(100, Math.round(12 + (88 * progress.visited.length) / ROOMS.length));
 
-  const value: Ctx = { ...settings, ...progress, set, t, visit, addCrystal, finishTour, savePledge, choose, resetStory, memory };
+  const value: Ctx = { ...settings, ...progress, set, t, visit, addCrystal, finishTour, savePledge, choose, resetStory, findAnomaly, memory };
   return <SettingsCtx.Provider value={value}>{children}</SettingsCtx.Provider>;
 }
 

@@ -7,6 +7,8 @@ import { useApp } from "../state";
 import { UI } from "../i18n";
 import { N2I_HISTORY } from "../data/rooms";
 import { href } from "../router";
+import { Anomaly } from "../anomalies";
+import { emit } from "../events";
 
 type DoneProps = { onDone: () => void };
 
@@ -40,6 +42,7 @@ export function Quiz({ a, onDone }: { a: QuizArtifact } & DoneProps) {
               onClick={() => {
                 setPick(i);
                 if (i === a.answer) onDone();
+                else emit({ type: "wrong" });
               }}
             >
               <span className="quiz-letter" aria-hidden>{String.fromCharCode(65 + i)}</span>
@@ -176,6 +179,11 @@ function Unlock({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
     <div className="unlock">
       <div className={`phone ${done ? "is-on" : ""}`}>
         <div className="phone-screen">
+          <div className="phone-status mono">
+            {/* Anomaly: 5G did not exist in 2007. */}
+            <Anomaly id="5g">5G</Anomaly>
+            <span className="phone-batt" aria-hidden />
+          </div>
           <div className="phone-time">9:41</div>
           <div className="phone-date">{t(T("mardi 9 janvier", "Tuesday, January 9", "الثلاثاء 9 يناير"))}</div>
           {done ? (

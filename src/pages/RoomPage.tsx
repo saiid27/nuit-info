@@ -7,6 +7,10 @@ import { go, href } from "../router";
 import { ROOMS, roomByYear } from "../data/rooms";
 import { toursThrough } from "../data/tours";
 import { TourIcon } from "../components/bits";
+import { Chronoscope } from "../components/Chronoscope";
+import { Anomaly } from "../anomalies";
+import { emit, game } from "../events";
+import { formatDate, formatNight } from "../i18n";
 import { Scene } from "../scenes/Scene";
 import { ArtifactView, artifactTitle } from "../artifacts/Artifacts";
 import { KindIcon, fmt } from "../components/bits";
@@ -50,7 +54,7 @@ function N2ICorner({ r }: { r: Room }) {
       )}
       {n.night && (
         <p className="n2i-night">
-          <span className="muted">{t(UI.n2iNight)} :</span> <span className="mono">{n.night}</span>
+          <span className="muted">{t(UI.n2iNight)} :</span> <span className="mono">{formatNight(n.night, lang)}</span>
         </p>
       )}
       {stats.length > 0 && (
@@ -74,6 +78,12 @@ function N2ICorner({ r }: { r: Room }) {
                 {p}
               </li>
             ))}
+            {/* Anomaly: a 2023 company slipped into the 2012 partner list. */}
+            {r.year === 2012 && (
+              <li className="chip">
+                <Anomaly id="mistral">Mistral AI</Anomaly>
+              </li>
+            )}
           </ul>
         </>
       )}
@@ -100,9 +110,19 @@ export function RoomPage({ year }: { year: number }) {
   const [solved, setSolved] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
+  const [warp, setWarp] = useState<number | null>(null);
+  const firstYear = useRef(year);
+  useEffect(() => {
+    if (year === firstYear.current || reduceMotion) return;
+    setWarp(year);
+    const id = setTimeout(() => setWarp(null), 650);
+    return () => clearTimeout(id);
+  }, [year, reduceMotion]);
+
   useEffect(() => {
     setSolved(false);
     if (!r) return;
+    emit({ type: "roomEnter", year: r.year, first: !visited.includes(r.year), twist: !!r.twist });
     if (!visited.includes(r.year)) {
       visit(r.year);
       setToast(true);
@@ -124,7 +144,7 @@ export function RoomPage({ year }: { year: number }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (el.closest("input, textarea, [role=group], svg")) return;
+      if (game.active || el.closest("input, textarea, [role=group], svg")) return;
       const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
       const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
       if (e.key === fwd && next) go(`room/${next.year}`);
@@ -143,7 +163,8 @@ export function RoomPage({ year }: { year: number }) {
     solvedRef.current = true;
     setSolved(true);
     addCrystal();
-  }, [addCrystal]);
+    emit({ type: "solved", year });
+  }, [addCrystal, year]);
 
   if (!r) {
     return (
@@ -168,13 +189,30 @@ export function RoomPage({ year }: { year: number }) {
 
   return (
     <article className={`room ${r.wing} ${r.twist ? "is-twist" : ""}`} style={vars}>
+      <Chronoscope year={r.year} />
+      <AnimatePresence>
+        {warp !== null && (
+          <motion.div className="warp" aria-hidden initial={{ opacity: 1 }} animate={{ opacity: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.65, ease: "easeIn" }}>
+            <motion.span className="warp-year mono" initial={{ scale: 0.4, opacity: 1 }} animate={{ scale: 2.4, opacity: 0 }} transition={{ duration: 0.65 }}>
+              {warp}
+            </motion.span>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence mode="wait">
         <motion.div key={r.year} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.45 }}>
           <header className="room-hero">
             <Scene kind={r.scene.kind} palette={p} glyphs={r.scene.glyphs} density={r.scene.density} still={reduceMotion} />
-            <span className="room-year-bg mono" aria-hidden>
-              {r.year}
-            </span>
+            {r.year === 2041 ? (
+              // Anomaly: the room about fake truth lies about its own year.
+              <Anomaly id="mirror" className="room-year-bg mono" label="2014">
+                2014
+              </Anomaly>
+            ) : (
+              <span className="room-year-bg mono" aria-hidden>
+                {r.year}
+              </span>
+            )}
             <div className="room-hero-inner">
               <p className="room-kicker">
                 <span className="mono">
@@ -190,7 +228,7 @@ export function RoomPage({ year }: { year: number }) {
                   </span>
                 )}
               </p>
-              <h1 ref={headingRef} tabIndex={-1} className="room-title">
+              <h1 ref={headingRef} tabIndex={-1} className="room-title" data-text={t(r.title)}>
                 <span className="room-year mono">{r.year}</span>
                 {t(r.title)}
               </h1>
@@ -221,7 +259,7 @@ export function RoomPage({ year }: { year: number }) {
                     <div className="exhibit-frame">
                       <p className="exhibit-kind">
                         <KindIcon kind={e.kind} /> {t(UI.kinds[e.kind])}
-                        {e.date && <span className="mono exhibit-date">{e.date}</span>}
+                        {e.date && <span className="mono exhibit-date">{formatDate(e.date, lang)}</span>}
                       </p>
                       <h3>{t(e.title)}</h3>
                       <p>{t(e.text)}</p>

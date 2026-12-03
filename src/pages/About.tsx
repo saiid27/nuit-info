@@ -2,6 +2,7 @@ import { Accessibility, Leaf, ShieldCheck, Sparkles, Gamepad2, Globe2, Users, Bo
 import { useApp } from "../state";
 import { UI } from "../i18n";
 import { T, type L } from "../types";
+import { Anomaly } from "../anomalies";
 
 const METHOD: { title: L; text: L }[] = [
   {
@@ -21,11 +22,11 @@ const METHOD: { title: L; text: L }[] = [
     ),
   },
   {
-    title: T("Sept visites, quarante ans", "Seven tours, forty years", "سبع جولات، أربعون عامًا"),
+    title: T("Onze histoires, quarante ans", "Eleven stories, forty years", "إحدى عشرة قصة، أربعون عامًا"),
     text: T(
-      "Chaque visite guidée traverse les deux ailes en suivant un seul aspect de la vie humaine : l'IA, la santé, la planète, la parole publique, l'espace, le code partagé et la Nuit de l'Info elle-même. Un guide venu de 2046 vous accompagne et vous interroge.",
-      "Each guided tour crosses both wings following a single aspect of human life: AI, health, the planet, public speech, space, shared code and the Night of Info itself. A guide from 2046 walks with you and quizzes you.",
-      "تعبر كل جولة مرشدة الجناحين متتبعةً جانبًا واحدًا من حياة البشر: الذكاء الاصطناعي، الصحة، الكوكب، الكلام العام، الفضاء، الشيفرة المشتركة، وليلة المعلوماتية نفسها. يرافقك مرشد قادم من 2046 ويطرح عليك الأسئلة.",
+      "Chaque visite est une histoire interactive qui traverse les deux ailes en suivant un aspect de la vie humaine : l'IA, la santé, la planète, la parole publique, l'espace, le code partagé, la Nuit de l'Info, le jeu, les villes, les femmes de science, l'Afrique et le monde arabe. Un guide venu de 2046 vous raconte sa vie ; à vous de décider aux moments clés.",
+      "Each tour is an interactive story crossing both wings along one aspect of human life: AI, health, the planet, public speech, space, shared code, the Night of Info, games, cities, women in science, Africa and the Arab world. A guide from 2046 tells you their life; you decide at key moments.",
+      "كل جولة قصة تفاعلية تعبر الجناحين متتبعةً جانبًا من حياة البشر: الذكاء الاصطناعي، الصحة، الكوكب، الكلام العام، الفضاء، الشيفرة المشتركة، ليلة المعلوماتية، الألعاب، المدن، النساء في العلوم، وأفريقيا والعالم العربي. يحكي لك مرشد من 2046 حياته، وأنت تقرر في اللحظات الحاسمة.",
     ),
   },
 ];
@@ -104,7 +105,14 @@ export function About() {
       <section className="method">
         {METHOD.map((m, i) => (
           <article key={i} className="method-card">
-            <span className="method-n mono">0{i + 1}</span>
+            {/* Anomaly: step 03 is missing from the numbering. */}
+            {i === 2 ? (
+              <Anomaly id="missing03" className="method-n mono">
+                04
+              </Anomaly>
+            ) : (
+              <span className="method-n mono">0{i + 1}</span>
+            )}
             <h2>{t(m.title)}</h2>
             <p>{t(m.text)}</p>
           </article>

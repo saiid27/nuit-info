@@ -505,9 +505,9 @@ const BASE: Tour[] = [
       {
         year: 2021,
         text: T(
-          "Ingenuity vole sur Mars, et James-Webb décolle de Guyane. Le soir de Noël, j'avais 12 ans et je regardais le lancement en direct.",
-          "Ingenuity flies on Mars, and James Webb lifts off from French Guiana. On Christmas night I was 12, watching the launch live.",
-          "تطير إنجينويتي على المريخ، وينطلق جيمس ويب من غويانا. في ليلة عيد الميلاد، كنت في الثانية عشرة أشاهد الإطلاق مباشرة.",
+          "Ingenuity vole sur Mars, et James-Webb décolle de Guyane. Le soir de Noël, étudiante de 21 ans, je regardais le lancement en direct.",
+          "Ingenuity flies on Mars, and James Webb lifts off from French Guiana. On Christmas night, a 21-year-old student, I watched the launch live.",
+          "تطير إنجينويتي على المريخ، وينطلق جيمس ويب من غويانا. في ليلة عيد الميلاد، كنت طالبة في الحادية والعشرين أشاهد الإطلاق مباشرة.",
         ),
       },
       {
@@ -687,7 +687,7 @@ const BASE: Tour[] = [
       "The story of the Night of Info itself: from 202 students in 2007 to a hub on the Moon in 2046.",
       "قصة ليلة المعلوماتية نفسها: من 202 طالب عام 2007 إلى موقع على القمر عام 2046.",
     ),
-    guide: { name: T("Noctua", "Noctua", "نوكتوا"), role: T("la chouette (imaginaire) des nuits blanches", "the (imaginary) owl of sleepless nights", "البومة (الخيالية) لليالي البيضاء") },
+    guide: { name: T("Noctua", "Noctua", "نوكتوا"), role: T("chouette gardienne du musée et des nuits blanches", "guardian owl of the museum and of sleepless nights", "البومة حارسة المتحف والليالي البيضاء") },
     stops: [
       {
         year: 2006,

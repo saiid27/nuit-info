@@ -9,6 +9,30 @@ export const LANGS: { id: Lang; label: string; short: string }[] = [
 
 export const tr = (s: L, lang: Lang) => s[lang];
 
+const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+/** Exhibit dates are written in French ("12 décembre 2015", "avril–août 2007"); translate month names. */
+export function formatDate(s: string, lang: Lang) {
+  if (lang === "fr") return s;
+  const names = lang === "en" ? MONTHS_EN : MONTHS_AR;
+  let out = s.replace(/1ᵉʳ/g, "1").replace(/ & /g, lang === "en" ? " & " : " و");
+  MONTHS.forEach((m, i) => (out = out.replace(new RegExp(m, "g"), names[i])));
+  if (lang === "en") out = out.replace(/(\d{1,2}) ([A-Z][a-z]+) (\d{4})/g, "$2 $1, $3");
+  return out;
+}
+
+/** Night times are stored as published by the Night ("6 déc. 16h37 → 7 déc. 8h00"); render them per language. */
+export function formatNight(s: string, lang: Lang) {
+  if (lang === "fr") return s;
+  const month = lang === "en" ? "Dec" : "ديسمبر";
+  return s
+    .replace(/1ᵉʳ/g, "1")
+    .replace(/(\d{1,2}) déc\./g, lang === "en" ? `${month} $1` : `$1 ${month}`)
+    .replace(/(\d{1,2})h(\d{2})/g, "$1:$2");
+}
+
 export const UI = {
   brand: T("Le Musée des Nuits", "The Museum of Nights", "متحف الليالي"),
   brandSub: T(

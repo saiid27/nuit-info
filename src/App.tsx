@@ -10,6 +10,8 @@ import { ToursPage, TourPlayer } from "./pages/Tours";
 import { About } from "./pages/About";
 import { TOURS } from "./data/tours";
 import { UI } from "./i18n";
+import { AnomaliesPage } from "./pages/Anomalies";
+import { emit } from "./events";
 
 export function App() {
   const { parts, query } = useRoute();
@@ -18,6 +20,7 @@ export function App() {
 
   useEffect(() => {
     if (page !== "room") window.scrollTo(0, 0);
+    if (page !== "room" && page !== "tour") emit({ type: "page", page: page ?? "" });
   }, [page, arg]);
 
   let content;
@@ -33,6 +36,7 @@ export function App() {
     current = "tours";
     content = tour ? <TourPlayer key={tour.id} tour={tour} step={Number(query.get("step") ?? -1)} /> : <ToursPage />;
   } else if (page === "about") content = <About />;
+  else if (page === "anomalies") content = <AnomaliesPage />;
   else
     content = (
       <div className="page">
