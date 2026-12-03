@@ -39,8 +39,8 @@ const M = {
     'Achieved (2006–2026): only facts found in the cited sources are written. Figures we could not verify were removed.',
   ),
   future: t3(
-    'Scénario (2027–2046) : une projection imaginée par l’équipe, toujours signalée par la couleur bleue, un cercle en pointillés et un avertissement. Chaque scénario indique ce qui existe déjà et une note de maturité.',
-    'Scenario (2027–2046): a projection imagined by the team, always marked by the blue colour, a dotted circle and a warning. Each scenario states what already exists and a maturity score.',
+    'Scénario (2027–2046) : une projection imaginée par l’équipe, toujours signalée par une teinte pétrole, un cercle en pointillés et un avertissement. Chaque scénario indique ce qui existe déjà et une note de maturité.',
+    'Scenario (2027–2046): a projection imagined by the team, always marked by a petrol tone, a dotted circle and a warning. Each scenario states what already exists and a maturity score.',
   ),
   futureNote: t3(
     'Les sources d’un scénario soutiennent la science actuelle ; elles ne prouvent pas que l’invention aura lieu.',

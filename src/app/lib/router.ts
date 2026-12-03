@@ -10,6 +10,7 @@ const EXPLORE = (p: URLSearchParams = new URLSearchParams()): Route => ({
 
 export type Route =
   | { page: 'home' }
+  | { page: 'museum' }
   | { page: 'explore'; q: string; era: string; theme: string; strand: string; view: 'thread' | 'index' }
   | { page: 'exhibit'; id: string }
   | { page: 'method' }
@@ -33,6 +34,8 @@ export function parseRoute(hash = location.hash): Route {
     case '':
     case 'home':
       return { page: 'home' };
+    case 'museum':
+      return { page: 'museum' };
     case 'explore':
       return EXPLORE(p);
     case 'exhibit':

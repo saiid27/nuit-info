@@ -35,7 +35,7 @@ export default function Collections({ id }: { id: string }) {
   // deep link to one collection: scroll to it once the page is there
   useEffect(() => {
     if (!id) return;
-    const r = requestAnimationFrame(() => document.getElementById('col-' + id)?.scrollIntoView({ block: 'start' }));
+    const r = requestAnimationFrame(() => document.getElementById('col-' + id)?.scrollIntoView({ block: 'start', behavior: 'instant' }));
     return () => cancelAnimationFrame(r);
   }, [id]);
 

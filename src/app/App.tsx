@@ -5,18 +5,14 @@ import { LANGS } from './i18n';
 import { LangProvider, useLang } from './lib/lang';
 import { useRoute, type Route } from './lib/router';
 import Home from './pages/Home';
-import Explore from './pages/Explore';
 import { Mark, btn } from './ui';
 
 // Loaded only when opened: keeps the first page light.
+const Museum = lazy(() => import('./pages/Museum'));
 const Exhibit = lazy(() => import('./pages/Exhibit'));
 const Method = lazy(() => import('./pages/Method'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Suggest = lazy(() => import('./pages/Suggest'));
-const Rooms = lazy(() => import('./pages/Rooms'));
-const Collections = lazy(() => import('./pages/Collections'));
-const Tours = lazy(() => import('./pages/Tours'));
-const FutureGallery = lazy(() => import('./pages/FutureGallery'));
 
 export default function App() {
   return (
@@ -61,13 +57,11 @@ function Shell() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const zone = route.page === 'exhibit' ? 'explore' : route.page === 'suggest' ? 'build' : route.page;
+  const museumPages = ['museum', 'explore', 'exhibit', 'rooms', 'collections', 'tours', 'future'];
+  const zone = museumPages.includes(route.page) ? 'museum' : route.page === 'suggest' ? 'build' : route.page;
   const nav: { href: string; page: string; label: string }[] = [
-    { href: '#/rooms', page: 'rooms', label: t('navRooms') },
-    { href: '#/collections', page: 'collections', label: t('navCollections') },
-    { href: '#/tours', page: 'tours', label: t('navTours') },
-    { href: '#/future', page: 'future', label: t('navFuture') },
-    { href: '#/explore', page: 'explore', label: t('navExplore') },
+    { href: '#/', page: 'home', label: t('navHome') },
+    { href: '#/museum', page: 'museum', label: t('navMuseum') },
     { href: '#/build', page: 'build', label: t('navBuild') },
     { href: '#/method', page: 'method', label: t('navMethodShort') },
   ];
@@ -151,8 +145,7 @@ function Shell() {
             <p className="max-w-xl text-sm leading-relaxed text-mist">{t('footer')}</p>
           </div>
           <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm md:justify-end">
-            {[['#/rooms', t('navRooms')], ['#/collections', t('navCollections')], ['#/tours', t('navTours')], ['#/future', t('navFuture')], ['#/explore', t('navExplore')],
-              ['#/build', t('bfTitle')], ['#/suggest', t('sgTitle')], ['#/method', t('navMethod')]].map(([h, l]) => (
+            {[['#/', t('navHome')], ['#/museum', t('navMuseum')], ['#/build', t('navBuild')], ['#/method', t('navMethod')]].map(([h, l]) => (
               <a key={h} className="text-ivory/80 underline-offset-4 hover:text-amber-300 hover:underline" href={h}>{l}</a>
             ))}
           </p>
@@ -166,15 +159,16 @@ function Page({ route }: { route: Route }) {
   const { t } = useLang();
   switch (route.page) {
     case 'home': return <Home />;
-    case 'explore': return <Explore {...route} />;
+    case 'museum': return <Museum route={route} />;
+    case 'explore': return <Museum route={route} />;
     case 'exhibit': return <Exhibit id={route.id} />;
     case 'method': return <Method />;
     case 'suggest': return <Suggest />;
     case 'build': return <Suggest world="future" />;
-    case 'rooms': return <Rooms id={route.id} />;
-    case 'collections': return <Collections id={route.id} />;
-    case 'tours': return <Tours minutes={route.minutes} />;
-    case 'future': return <FutureGallery id={route.id} />;
+    case 'rooms': return <Museum route={route} />;
+    case 'collections': return <Museum route={route} />;
+    case 'tours': return <Museum route={route} />;
+    case 'future': return <Museum route={route} />;
     case 'admin': return <Admin />;
     default: return (
       <section className="wrap py-28 text-center">

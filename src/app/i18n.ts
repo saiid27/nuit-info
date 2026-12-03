@@ -9,16 +9,18 @@ export const LANGS: { id: Lang; label: string; name: string }[] = [
 export const UI = {
   skip: { fr: 'Aller au contenu', en: 'Skip to content' },
   brandSub: { fr: 'Musée des réussites humaines', en: 'Museum of human achievements' },
+  navMuseum: { fr: 'Le musée', en: 'The museum' },
+  museumIntro: { fr: 'Explorez les traces de 2006 à 2026, puis les futurs possibles jusqu’en 2046. Choisissez votre façon de visiter : le même musée, plusieurs regards.', en: 'Explore the record from 2006 to 2026, then possible futures up to 2046. Choose how to visit: one museum, several perspectives.' },
   navHome: { fr: 'Accueil', en: 'Home' },
   navExplore: { fr: 'Explorer', en: 'Explore' },
   navMethod: { fr: 'Méthode & sources', en: 'Method & sources' },
   langLabel: { fr: 'Langue', en: 'Language' },
 
   heroKicker: { fr: 'Musée numérique · 2006 — 2046', en: 'Digital museum · 2006 — 2046' },
-  heroTitle: { fr: '40 ans de réussites humaines, de 2006 à 2046', en: '40 years of human achievements, from 2006 to 2046' },
+  heroTitle: { fr: 'De 2006 à 2046, une histoire à poursuivre', en: 'From 2006 to 2046, a story still unfolding' },
   heroText: {
-    fr: 'Nous sommes en 2046. Ce musée rassemble ce que l’humanité a réellement accompli depuis 2006 — avec ses sources — et ce qu’elle pourrait accomplir d’ici 2046, présenté comme des scénarios, jamais comme des faits.',
-    en: 'It is 2046. This museum gathers what humanity has really achieved since 2006 — with its sources — and what it might achieve by 2046, shown as scenarios, never as facts.',
+    fr: 'Vous revenez d’un voyage imaginaire en 2046. Avant que les souvenirs ne s’effacent, explorez ce que l’humanité a réellement accompli depuis 2006 — avec ses sources — et ce qu’elle pourrait accomplir d’ici 2046, présenté comme des scénarios, jamais comme des faits.',
+    en: 'You have returned from an imagined journey to 2046. Before the memories fade, explore what humanity has really achieved since 2006 — with its sources — and what it might achieve by 2046, shown as scenarios, never as facts.',
   },
   ctaExplore: { fr: 'Explorer les {n} œuvres', en: 'Explore the {n} works' },
 

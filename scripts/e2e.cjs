@@ -40,8 +40,8 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   // ── Home + time portal ──
   await p.goto(BASE);
   pass('home: h1', (await p.textContent('h1')).includes('2006'));
-  pass('home: 7 museum zones in the nav', (await p.locator('.nav a').count()) === 7 && (await p.textContent('.nav')).includes('Galerie du futur'));
-  pass('nav: no zone marked on the home page', (await p.locator('.nav a[aria-current="page"]').count()) === 0);
+  pass('home: four primary destinations', (await p.locator('.nav a').count()) === 4 && (await p.textContent('.nav')).includes('Le musée'));
+  pass('nav: home marked as current', (await p.textContent('.nav a[aria-current="page"]')).includes('Accueil'));
   pass('lang: only FR and EN', (await p.locator('header button[lang]').count()) === 2 && (await p.locator('button[lang=ar]').count()) === 0);
   pass('fonts: Inter for text, system fallback', /^"?Inter Variable"?,.*system-ui/.test(await p.evaluate(() => getComputedStyle(document.body).fontFamily)));
   pass('fonts: Fraunces for headings, serif fallback', /^"?Fraunces Variable"?,.*Georgia/.test(await p.evaluate(() => getComputedStyle(document.querySelector('h1')).fontFamily)));
@@ -74,23 +74,7 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await p.click('.archive-all'); await p.waitForTimeout(400);
   pass('archive: save all → archive restored', (await p.locator('.fragment.saved').count()) === 29 && (await p.textContent('.archive-done')).includes('restaurée'));
   await shot(p, 'archive-fr.png', { clip: await p.locator('#archive').boundingBox() });
-  pass('home: six ways to visit', (await p.locator('.experiences a').count()) === 6);
-
-  // ── Featured gallery: real photos, credited, lazy ──
-  await p.locator('#feat-h').scrollIntoViewIfNeeded();
-  await p.waitForTimeout(900);
-  const imgs = await p.evaluate(() => [...document.querySelectorAll('main img')].map((i) => ({ alt: i.alt, w: i.getAttribute('width'), h: i.getAttribute('height'), lazy: i.loading, ok: i.complete && i.naturalWidth > 0, src: i.currentSrc })));
-  pass('photos: on the home gallery', imgs.length >= 4, String(imgs.length));
-  pass('photos: alt + fixed size + lazy', imgs.every((i) => i.alt.length > 10 && i.w && i.h && i.lazy === 'lazy'), JSON.stringify(imgs.filter((i) => !(i.alt.length > 10 && i.w && i.h && i.lazy === 'lazy'))));
-  pass('photos: WebP served from the site', imgs.every((i) => /\/images\/[\w-]+-(800|1600)\.webp$/.test(i.src) || !i.src), imgs.map((i) => i.src).join(','));
-  await p.locator('#feat-h').scrollIntoViewIfNeeded(); await p.waitForTimeout(1200);
-  pass('photos: loaded', await p.evaluate(() => [...document.querySelectorAll('#feat-h ~ ul img, section[aria-labelledby=feat-h] img')].every((i) => i.complete && i.naturalWidth > 0)));
-  pass('cards: photo credit on each photo card', await p.evaluate(() => [...document.querySelectorAll('section[aria-labelledby=feat-h] article')].filter((a) => a.querySelector('img')).every((a) => /Photo :/.test(a.textContent))));
-  pass('animation: revealed on scroll', await p.evaluate(() => getComputedStyle(document.querySelector('section[aria-labelledby=feat-h] li')).opacity === '1'));
-  const hov = p.locator('section[aria-labelledby=feat-h] article').first();
-  await hov.hover(); await p.waitForTimeout(800);
-  pass('animation: card lifts and image zooms on hover', await hov.evaluate((a) => getComputedStyle(a).translate !== 'none' && getComputedStyle(a.querySelector('img')).scale !== 'none'));
-  await shot(p, 'gallery-fr.png');
+  pass('home: single museum entry', (await p.locator('section[aria-labelledby=exp-h] a').count()) === 1);
 
   // ── Journey through the portal ──
   await p.evaluate(() => scrollTo(0, 0));
@@ -107,9 +91,11 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await p.click('text=Passer le voyage');
   pass('journey: skippable', (await p.locator('.journey').count()) === 0);
 
-  // ── Thread on home (lazy) ──
-  pass('thread: not loaded before scrolling', (await p.locator('.lanes').count()) === 0);
-  await p.locator('#thread-h').scrollIntoViewIfNeeded();
+  // ── Thread within the museum ──
+  await p.goto(BASE + '#/explore?view=thread');
+  await p.waitForSelector('.museum-tabs');
+  pass('museum: shared local navigation', (await p.locator('.museum-tabs a').count()) === 5);
+  await p.locator('.thread').scrollIntoViewIfNeeded();
   await p.waitForSelector('.lanes .node');
   pass('thread: 29 nodes', (await p.locator('.lanes .node').count()) === 29);
   pass('thread: 4 cited links', (await p.locator('.lanes path.cited').count()) === 4);
@@ -120,13 +106,14 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await p.keyboard.press('Enter');
   pass('thread: detail panel', (await p.textContent('.thread-detail')).includes('2042'));
   await p.click('.thread-filter >> text=Santé');
+  await p.waitForSelector('.lanes .node.dim');
   pass('thread: filter dims others', (await p.locator('.lanes .node.dim').count()) === 29 - 10, String(await p.locator('.lanes .node.dim').count()));
   await p.click('.lanes .node[aria-label*="CRISPR"]');
   pass('thread: cited link shown with citation', (await p.textContent('.thread-detail')).includes('Casgevy') && (await p.textContent('.thread-detail')).includes('Cité dans'));
-  await shot(p, 'thread-fr.png', { clip: await p.locator('section[aria-labelledby=thread-h]').boundingBox() });
+  await shot(p, 'thread-fr.png', { clip: await p.locator('.thread').boundingBox() });
 
   // ── Two futures ──
-  await p.locator('section[aria-label="Deux futurs, une humanité"]').scrollIntoViewIfNeeded();
+  await p.goto(BASE + '#/future/moon-station');
   await p.waitForSelector('.futures .path-card');
   await p.locator('.futures').scrollIntoViewIfNeeded();
   pass('futures: hypothesis banner', (await p.textContent('.futures-banner')).includes('Hypothèse'));
@@ -134,8 +121,7 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await p.click('.fr-opt.hard'); await p.waitForTimeout(700);
   const after = await p.textContent('.path-title');
   pass('futures: switch path', before !== after && (await p.locator('.fork.hard').count()) === 1);
-  await p.click('.futures-pick >> text=Écrire par la pensée');
-  pass('futures: switch scenario', (await p.textContent('.fork-q')).includes('pensée'));
+  pass('futures: museum navigation available', (await p.locator('.museum-tabs a').count()) === 5);
   await shot(p, 'futures-fr.png', { clip: await p.locator('.futures').boundingBox() });
 
   // ── Suggest wizard (Supabase mocked) ──
@@ -192,9 +178,9 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   pass('suggest: cooldown, nothing sent twice', posted.length === 1);
 
   // ── Museum rooms ──
-  await p.click('.nav >> text=Salles'); await p.waitForSelector('.rooms');
+  await p.goto(BASE + '#/rooms'); await p.waitForSelector('.rooms');
   pass('rooms: 5 rooms with photo covers', (await p.locator('.room-door').count()) === 5 && (await p.locator('.room-door img').count()) === 5);
-  pass('rooms: nav indicator', (await p.textContent('.nav a[aria-current="page"]')).includes('Salles') && (await p.locator('.nav a[aria-current="page"] > span.absolute').count()) >= 1);
+  pass('rooms: nav indicator', (await p.textContent('.nav a[aria-current="page"]')).includes('Le musée') && (await p.locator('.nav a[aria-current="page"] > span.absolute').count()) >= 1);
   await shot(p, 'rooms-fr.png');
   await p.click('.room-door >> text=Salle de la santé'); await p.waitForSelector('.room');
   pass('room: health has its entries, facts and scenarios', (await p.locator('.room main, .room ul article').count()) >= 8 && (await p.textContent('.room')).includes('Scénario') && (await p.textContent('.room')).includes('CRISPR'));
@@ -202,14 +188,14 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   pass('room: 4 other rooms', (await p.locator('.room .room-door').count()) === 4);
 
   // ── Unusual collections ──
-  await p.click('.nav >> text=Collections'); await p.waitForSelector('.collections');
+  await p.click('.museum-tabs >> text=Collections'); await p.waitForSelector('.collections');
   pass('collections: 6 collections', (await p.locator('section.collection').count()) === 6);
   await p.goto(BASE + '#/collections/sun'); await p.waitForSelector('#col-sun'); await p.waitForTimeout(600);
   pass('collections: deep link scrolls to the collection', await p.evaluate(() => Math.abs(document.getElementById('col-sun').getBoundingClientRect().top) < 200));
   pass('collections: sun pieces', (await p.locator('#col-sun .piece').count()) === 4 && (await p.textContent('#col-sun')).includes('fusion'));
 
   // ── Guided tours ──
-  await p.click('.nav >> text=Visites'); await p.waitForSelector('.tour-card');
+  await p.click('.museum-tabs >> text=Visites'); await p.waitForSelector('.tour-card');
   pass('tours: 1, 3, 5, 7 min', (await p.locator('.tour-card').count()) === 4 && (await p.textContent('.tours')).includes('14 étapes'));
   await p.click('.tour-card >> text=Les grands tournants'); await p.waitForSelector('.journey');
   pass('tour 3 min: 6 stops, step 1 Higgs', (await p.locator('.journey ol li').count()) === 6 && (await p.textContent('.jy-stop h3')).includes('Higgs') && (await p.textContent('.jy-stop')).includes('Étape 1 sur 6'));
@@ -221,7 +207,7 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   pass('tour: leave → tours index', (await p.evaluate(() => location.hash)) === '#/tours');
 
   // ── Future gallery ──
-  await p.click('.nav >> text=Galerie du futur'); await p.waitForSelector('.future-gallery');
+  await p.click('.museum-tabs >> text=Galerie du futur'); await p.waitForSelector('.future-gallery');
   pass('future: hypothesis banner', (await p.textContent('.fg-banner')).includes('Hypothèses'));
   pass('future: 8 scenarios, by year', (await p.locator('.fg-item').count()) === 8 && (await p.locator('.fg-item').first().textContent()).includes('2031'));
   pass('future: maturity shown', (await p.textContent('.fg-detail')).includes('Maturité scientifique : 4/5'));
@@ -236,10 +222,10 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await shot(p, 'future-fr.png');
 
   // ── Explore: index + thread view ──
-  await p.click('.nav >> text=Explorer');
+  await p.click('.museum-tabs >> text=Explorer');
   await p.waitForSelector('.catalogue');
   await p.waitForTimeout(600);
-  pass('nav: indicator moved to Explorer', (await p.textContent('.nav a[aria-current="page"]')).includes('Explorer') && (await p.locator('.nav a > span.absolute').count()) >= 1);
+  pass('nav: museum remains current', (await p.textContent('.nav a[aria-current="page"]')).includes('Le musée') && (await p.locator('.nav a > span.absolute').count()) >= 1);
   const total = await p.locator('.entry').count();
   pass('explore: all entries', total === 29, String(total));
   await p.fill('input[type=search]', 'vaccin'); await p.waitForTimeout(1500);
@@ -307,8 +293,8 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   // ── English ──
   await p.goto(BASE); await p.click('button[lang=en]');
   pass('en: lang attribute', (await p.getAttribute('html', 'lang')) === 'en' && (await p.getAttribute('html', 'dir')) === 'ltr');
-  pass('en: English heading', (await p.textContent('h1')).includes('40 years of human achievements'));
-  pass('en: no French in nav', (await p.textContent('.nav')).includes('Explore') && !(await p.textContent('.nav')).includes('Accueil'));
+  pass('en: English heading', (await p.textContent('h1')).includes('From 2006 to 2046'));
+  pass('en: no French in nav', (await p.textContent('.nav')).includes('The museum') && !(await p.textContent('.nav')).includes('Accueil'));
   await p.reload(); await p.waitForSelector('h1');
   pass('en: choice remembered', (await p.getAttribute('html', 'lang')) === 'en');
   await shot(p, 'home-en.png');
@@ -334,8 +320,6 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
   await rm.route(/supabase\.co/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   const rp = await rm.newPage(); await rp.goto(BASE);
   pass('reduced motion: no transition', await rp.evaluate(() => { const s = getComputedStyle(document.querySelector('.p-hand')); return s.transitionProperty === 'none' || s.transitionDuration === '0s'; }));
-  await rp.locator('#feat-h').scrollIntoViewIfNeeded(); await rp.waitForTimeout(100);
-  pass('reduced motion: content shown at once (no reveal animation)', await rp.evaluate(() => getComputedStyle(document.querySelector('section[aria-labelledby=feat-h] li')).opacity === '1'));
   await rp.locator('#archive').scrollIntoViewIfNeeded();
   pass('reduced motion: archive fragments do not fade', await rp.evaluate(() => getComputedStyle(document.querySelector('.fragments button.fragment span')).animationName === 'none'));
   await rp.goto(BASE + '#/tours/1'); await rp.waitForSelector('.journey'); await rp.waitForTimeout(1200);
@@ -417,20 +401,20 @@ const results = []; const pass = (n, c, info = '') => { results.push(`${c ? 'PAS
     pass(`mobile ${loc}: no horizontal scroll (home)`, await noScroll());
     pass(`mobile ${loc}: desktop nav hidden, menu button`, !(await mp.locator('.nav').isVisible()) && (await mp.locator('button[aria-controls=mobile-menu]').isVisible()));
     await mp.click('button[aria-controls=mobile-menu]'); await mp.waitForTimeout(500);
-    pass(`mobile ${loc}: menu opens with 7 links + languages`, (await mp.locator('#mobile-menu a').count()) === 7 && (await mp.locator('#mobile-menu button[lang]').count()) === 2);
+    pass(`mobile ${loc}: menu opens with 4 links + languages`, (await mp.locator('#mobile-menu a').count()) === 4 && (await mp.locator('#mobile-menu button[lang]').count()) === 2);
     await shot(mp, `mobile-menu-${loc}.png`);
-    await mp.locator('#mobile-menu a').nth(4).click(); await mp.waitForSelector('.catalogue'); await mp.waitForTimeout(500);
+    await mp.locator('#mobile-menu a').nth(1).click(); await mp.waitForSelector('.catalogue'); await mp.waitForTimeout(500);
     pass(`mobile ${loc}: menu navigates and closes`, (await mp.locator('#mobile-menu').count()) === 0);
     pass(`mobile ${loc}: no horizontal scroll (explore)`, await noScroll());
     await shot(mp, `mobile-explore-${loc}.png`);
     await mp.goto(BASE); await mp.waitForTimeout(300);
     await shot(mp, `mobile-home-${loc}.png`);
-    await mp.locator('#thread-h').scrollIntoViewIfNeeded(); await mp.waitForSelector('.rows .row-item');
+    await mp.goto(BASE + '#/explore?view=thread'); await mp.waitForSelector('.rows .row-item');
     pass(`mobile ${loc}: thread as vertical rows`, (await mp.locator('.rows .row-item').count()) === 29 && (await mp.locator('.lanes').count()) === 0);
     await mp.locator('.row-item button').nth(4).click(); await mp.waitForTimeout(500);
     pass(`mobile ${loc}: row opens detail inline`, (await mp.locator('.rows .thread-detail').count()) === 1);
     pass(`mobile ${loc}: no horizontal scroll (thread)`, await noScroll());
-    pass(`mobile ${loc}: cards show their link arrow without hover`, await mp.evaluate(() => [...document.querySelectorAll('section[aria-labelledby=feat-h] article span.rounded-full')].every((s) => getComputedStyle(s).opacity === '1')));
+    pass(`mobile ${loc}: cards show their link arrow without hover`, await mp.evaluate(() => [...document.querySelectorAll('.catalogue article span.rounded-full')].every((s) => getComputedStyle(s).opacity === '1')));
     await mp.goto(BASE + '#/exhibit/moon-station'); await mp.waitForSelector('.futures');
     pass(`mobile ${loc}: no horizontal scroll (exhibit)`, await noScroll());
     await shot(mp, `mobile-exhibit-${loc}.png`, { fullPage: true });

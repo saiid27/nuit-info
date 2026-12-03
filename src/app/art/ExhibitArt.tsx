@@ -12,8 +12,8 @@ export const ExhibitArt = memo(function ExhibitArt({ art, era, label }: { art: s
   const u = (n: string) => `url(#${id(n)})`;
   const motif = MOTIFS[art] ?? MOTIFS.core;
   const future = era === 'future';
-  const bg = era === 'future' ? ['#1b2350', '#0b0f26'] : era === 'present' ? ['#3a2418', '#150c07'] : ['#103a3e', '#071a1c'];
-  const glow = future ? '#9fb0ff' : era === 'present' ? '#f0b48a' : '#9fd6cf';
+  const bg = era === 'future' ? ['#183b43', '#0b1726'] : era === 'present' ? ['#3a2418', '#150c07'] : ['#103a3e', '#071a1c'];
+  const glow = future ? '#96cdd1' : era === 'present' ? '#f0b48a' : '#9fd6cf';
   return (
     <svg viewBox="0 0 200 200" role="img" aria-label={label} className="art-svg">
       <title>{label}</title>
@@ -32,7 +32,7 @@ export const ExhibitArt = memo(function ExhibitArt({ art, era, label }: { art: s
           <stop offset="0" stopColor="#1f4f8f" /><stop offset="1" stopColor="#0a1a3a" />
         </linearGradient>
         <linearGradient id={id('v')} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#c7d0ff" /><stop offset="1" stopColor="#3a4fb8" />
+          <stop offset="0" stopColor="#b5dedb" /><stop offset="1" stopColor="#357b83" />
         </linearGradient>
         <linearGradient id={id('r')} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffb3a1" /><stop offset="1" stopColor="#b3262b" />

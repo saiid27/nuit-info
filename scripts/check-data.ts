@@ -172,7 +172,7 @@ for (const f of ['fraunces', 'inter']) {
   ok(fp.license === 'OFL-1.1', `font ${f}: SIL Open Font Licence`);
 }
 ok(/"Fraunces Variable"/.test(css) && /"Inter Variable"/.test(css), 'styles.css: font tokens use the self-hosted fonts');
-ok(/@theme/.test(css) && ['#0b1726', '#f5f0e7', '#138477', '#d77a36', '#4c55d9'].every((c) => css.toLowerCase().includes(c)), 'styles.css: the five palette colours are design tokens');
+ok(/@theme/.test(css) && ['#0b1726', '#f5f0e7', '#138477', '#d77a36', '#357b83'].every((c) => css.toLowerCase().includes(c)), 'styles.css: the five palette colours are design tokens');
 const cnt = { past: 0, present: 0, future: 0 } as Record<string, number>;
 for (const e of EXHIBITS) cnt[e.era]++;
 const desc = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';

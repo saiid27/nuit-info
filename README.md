@@ -21,7 +21,7 @@ Données des salles, collections, visites et du récit : `src/app/data/museum.ts
 ### Identité visuelle
 
 React + **Tailwind CSS v4** (`@tailwindcss/vite`, jetons dans `src/app/styles.css` → `@theme`), animations **Motion** (`motion/react`), icônes **Lucide** (`lucide-react`).
-Palette : Midnight Navy `#0B1726`, Museum Ivory `#F5F0E7`, Emerald `#138477` (documenté), Amber `#D77A36` (2026), Future Blue `#4C55D9` (scénario, pointillés).
+Palette : Midnight Navy `#0B1726`, Museum Ivory `#F5F0E7`, Emerald `#138477` (documenté), Amber `#D77A36` (2026), Petrol `#357B83` (scénario, pointillés).
 Pour le petit texte, des teintes plus foncées (`emerald-700`, `amber-700`) gardent un contraste AA.
 Animations : apparition au défilement, transitions de page, indicateur de navigation animé, parallaxe légère, zoom des images au survol ;
 toutes suivent `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`), et rien n'exige le survol sur mobile.
@@ -109,3 +109,13 @@ Accessibilité : clavier, lien d'évitement, focus visible, `prefers-reduced-mot
 Vercel, projet `nexora-2026` (intégration Git) : toute branche → Preview, `main` → Production. Site statique, routage `#/…`.
 Les anciens liens (`#/work/<id>`, `#/years/…`, `#/3d`…) redirigent vers les nouvelles pages.
 Version précédente conservée : branche Git `backup/pre-lean-2046` (commit 4dc3549) et l'ancien déploiement de production sur Vercel.
+
+
+## Navigation simplifiée
+
+Quatre destinations principales : Accueil, Le musée (`#/museum`), Contribuer et Méthode & sources.
+Le musée regroupe l’index, les salles, les collections, les visites et les futurs dans une navigation locale commune.
+Les liens directs existants restent accessibles. L’accueil suit le récit : retour d’un voyage imaginaire,
+restauration des souvenirs, entrée dans le musée, distinction des époques et contribution.
+La palette associe le bleu nuit et l’ivoire, un ambre pour les actions et des tons vert/pétrole pour les œuvres ;
+les scénarios restent distingués par leur libellé et leurs bordures pointillées.
