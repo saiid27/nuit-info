@@ -176,7 +176,7 @@ export function Layout({ current, children }: { current: string; children: React
           ))}
         </nav>
         <div className="topbar-right">
-          <button className="icon-btn search-btn" onClick={openPalette} aria-label={t({ fr: "Aller à… (Ctrl+K)", en: "Go to… (Ctrl+K)", ar: "انتقل إلى… (Ctrl+K)" })} title="Ctrl+K">
+          <button className="icon-btn search-btn" onClick={openPalette} aria-label={t({ fr: "Aller à… (Ctrl+K)", en: "Go to… (Ctrl+K)" })} title="Ctrl+K">
             <Search size={18} />
           </button>
           <MemoryMeter />
@@ -200,24 +200,23 @@ export function Layout({ current, children }: { current: string; children: React
           <strong>{t(UI.brand)}</strong> · {t(UI.brandSub)}
         </p>
         <p className="muted">
-          {t({ fr: "Conçu pendant la Nuit de l'Info ", en: "Built during the Night of Info ", ar: "صُمّم خلال ليلة المعلوماتية " })}
+          {t({ fr: "Conçu pendant la Nuit de l'Info ", en: "Built during the Night of Info " })}
           {/* Anomaly: in the future wing the museum forgets when it was built. */}
           {futureRoom ? <Anomaly id="footer">2046</Anomaly> : "2026"}
           {t({
             fr: ", du coucher au lever du soleil. Données de la Nuit : nuitdelinfo.com/archives.",
             en: ", from sunset to sunrise. Night data: nuitdelinfo.com/archives.",
-            ar: "، من الغروب إلى الشروق. بيانات الليلة: nuitdelinfo.com/archives.",
           })}
         </p>
         <p className="footer-links">
           <button className="link-btn" onClick={startPingu}>
-            <span aria-hidden>🐧</span> {t({ fr: "Libérer le pingouin", en: "Release the penguin", ar: "أطلق البطريق" })}
+            <span aria-hidden>🐧</span> {t({ fr: "Libérer le pingouin", en: "Release the penguin" })}
           </button>
           <a className="link footer-glitch" href={href("anomalies")}>
-            ⌁ {t({ fr: "Signaler une anomalie dans la réalité", en: "Report an anomaly in reality", ar: "أبلغ عن شذوذ في الواقع" })}
+            ⌁ {t({ fr: "Signaler une anomalie dans la réalité", en: "Report an anomaly in reality" })}
           </a>
           <button className="link-btn" onClick={openPalette}>
-            <kbd>Ctrl</kbd>+<kbd>K</kbd> {t({ fr: "aller n'importe où", en: "go anywhere", ar: "انتقل إلى أي مكان" })}
+            <kbd>Ctrl</kbd>+<kbd>K</kbd> {t({ fr: "aller n'importe où", en: "go anywhere" })}
           </button>
         </p>
       </footer>

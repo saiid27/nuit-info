@@ -18,27 +18,24 @@ type Kind = "solid" | "bounce" | "ice" | "bump";
 type Plat = { x: number; y: number; w: number; h: number; kind: Kind; el: Element };
 
 const S = {
-  title: T("Le pingouin prend la page", "The penguin takes over the page", "البطريق يستولي على الصفحة"),
+  title: T("Le pingouin prend la page", "The penguin takes over the page"),
   story: T(
     "Pingu, le pingouin de KPS, vivait sur une banquise. En 2040, elle a fondu (salle 2040). Il a sauté dans le portail de 2026… et il a atterri sur cette page ! Aidez-le à récupérer les 6 poissons-mémoire cachés sur les éléments de la page pour reconstruire sa banquise.",
     "Pingu, KPS's penguin, lived on an ice floe. In 2040 it melted (room 2040). He jumped into the 2026 portal… and landed on this page! Help him collect the 6 memory fish hidden on the page's elements to rebuild his floe.",
-    "كان بينغو، بطريق KPS، يعيش على جليد طافٍ. في 2040 ذاب الجليد (قاعة 2040). فقفز في بوابة 2026… وهبط على هذه الصفحة! ساعده على جمع أسماك الذاكرة الست المخبأة على عناصر الصفحة ليعيد بناء جليده.",
   ),
   rules: T(
     "Paragraphes et cartes = plateformes · boutons = trampolines · étiquettes = glace glissante · titres = à cogner par en dessous.",
     "Paragraphs and cards = platforms · buttons = trampolines · tags = slippery ice · headings = bump them from below.",
-    "الفقرات والبطاقات = منصات · الأزرار = ترامبولين · الوسوم = جليد زلق · العناوين = اضربها من الأسفل.",
   ),
-  keys: T("← → marcher · Espace / ↑ sauter · Échap quitter", "← → walk · Space / ↑ jump · Esc quit", "← → مشي · المسافة / ↑ قفز · Esc خروج"),
-  go: T("C'est parti, Pingu !", "Let's go, Pingu!", "هيا يا بينغو!"),
-  win: T("Banquise reconstruite !", "Ice floe rebuilt!", "أُعيد بناء الجليد!"),
+  keys: T("← → marcher · Espace / ↑ sauter · Échap quitter", "← → walk · Space / ↑ jump · Esc quit"),
+  go: T("C'est parti, Pingu !", "Let's go, Pingu!"),
+  win: T("Banquise reconstruite !", "Ice floe rebuilt!"),
   winText: T(
     "Pingu a retrouvé ses 6 souvenirs. Sa banquise flotte de nouveau, quelque part en 2046.",
     "Pingu found his 6 memories. His floe floats again, somewhere in 2046.",
-    "استعاد بينغو ذكرياته الست. يطفو جليده من جديد، في مكان ما عام 2046.",
   ),
-  again: T("Rejouer", "Play again", "العب مجددًا"),
-  quit: T("Quitter le jeu", "Quit the game", "اخرج من اللعبة"),
+  again: T("Rejouer", "Play again"),
+  quit: T("Quitter le jeu", "Quit the game"),
 };
 
 function PenguinSvg() {

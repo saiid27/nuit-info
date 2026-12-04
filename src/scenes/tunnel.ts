@@ -20,7 +20,7 @@ export type RelicHit = { year: number; exhibit: number };
 
 export type TunnelOptions = {
   rooms: Room[];
-  lang: "fr" | "en" | "ar";
+  lang: "fr" | "en";
   reduceMotion: boolean;
   onMove?: (pos: number, speed: number) => void;
   /** Shift the vanishing point sideways (fraction of width) so the gates sit beside the text panel. */
@@ -95,9 +95,9 @@ function relicTexture(emoji: string, caption: string, accent: string, lang: Tunn
   g.font = `170px ${EMOJI_FONT}`;
   g.fillText(emoji, 256, 228);
   // caption pill
-  const font = lang === "ar" ? "Cairo" : "Space Grotesk Variable";
+  const font = "Space Grotesk Variable";
   g.font = `600 40px ${font}, sans-serif`;
-  g.direction = lang === "ar" ? "rtl" : "ltr";
+  g.direction = "ltr";
   const w = Math.min(500, g.measureText(caption).width + 48);
   g.fillStyle = "rgba(5,7,26,0.85)";
   g.beginPath();
@@ -139,15 +139,15 @@ function badgeTexture(room: Room, lang: TunnelOptions["lang"]) {
   g.beginPath();
   g.arc(74, 46, 26, 0, Math.PI * 2);
   g.fill();
-  const font = lang === "ar" ? "Cairo" : "Space Grotesk Variable";
-  const label = lang === "fr" ? "Nuit de l'Info" : lang === "en" ? "Night of Info" : "ليلة المعلوماتية";
-  const people = n.stats ? ` · ${n.stats.participants.toLocaleString(lang === "ar" ? "ar-u-nu-latn" : lang)} ${lang === "fr" ? "participants" : lang === "en" ? "participants" : "مشارك"}` : n.fictional ? (lang === "fr" ? " · imaginée" : lang === "en" ? " · imagined" : " · متخيَّلة") : "";
+  const font = "Space Grotesk Variable";
+  const label = lang === "fr" ? "Nuit de l'Info" : "Night of Info";
+  const people = n.stats ? ` · ${n.stats.participants.toLocaleString(lang)} participants` : n.fictional ? (lang === "fr" ? " · imaginée" : " · imagined") : "";
   g.fillStyle = "#ffd23f";
   g.font = `700 44px ${font}, sans-serif`;
   g.textBaseline = "middle";
-  g.direction = lang === "ar" ? "rtl" : "ltr";
-  g.textAlign = lang === "ar" ? "right" : "left";
-  g.fillText(`${label} #${n.edition}${people}`, lang === "ar" ? 740 : 110, 57, 630);
+  g.direction = "ltr";
+  g.textAlign = "left";
+  g.fillText(`${label} #${n.edition}${people}`, 110, 57, 630);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -159,7 +159,7 @@ function labelTexture(room: Room, lang: TunnelOptions["lang"]) {
   c.height = 300;
   const g = c.getContext("2d")!;
   g.textAlign = "center";
-  g.direction = lang === "ar" ? "rtl" : "ltr";
+  g.direction = "ltr";
   g.fillStyle = room.palette.accent;
   g.font = `800 150px ui-monospace, Menlo, monospace`;
   g.shadowColor = room.palette.accent;
@@ -167,7 +167,7 @@ function labelTexture(room: Room, lang: TunnelOptions["lang"]) {
   g.fillText(String(room.year), 512, 150);
   g.shadowBlur = 0;
   g.fillStyle = "#ffffff";
-  const font = lang === "ar" ? "Cairo" : "Fraunces Variable";
+  const font = "Fraunces Variable";
   g.font = `700 56px ${font}, Georgia, serif`;
   g.fillText(room.title[lang], 512, 240, 980);
   const t = new THREE.CanvasTexture(c);

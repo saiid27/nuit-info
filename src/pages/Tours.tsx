@@ -16,17 +16,17 @@ import { drawTicket, download, share, canShareFiles } from "../souvenir";
 import { Download, Share2 } from "lucide-react";
 
 const S = {
-  choose: T("Choisissez pour continuer l'histoire", "Choose to continue the story", "اختر لتواصل القصة"),
-  journal: T("Carnet de route", "Logbook", "دفتر الرحلة"),
-  journalEmpty: T("Vos décisions s'inscriront ici.", "Your decisions will be written here.", "ستُدوَّن قراراتك هنا."),
-  yourChoice: T("Votre décision", "Your decision", "قرارك"),
-  skip: T("Afficher tout le texte", "Show full text", "اعرض النص كاملًا"),
-  storyTour: T("Visite-histoire interactive", "Interactive story tour", "جولة قصصية تفاعلية"),
-  choices: T("décisions", "decisions", "قرارات"),
-  yourPath: T("Votre chemin à travers le temps", "Your path through time", "طريقك عبر الزمن"),
-  restart: T("Recommencer l'histoire", "Restart the story", "أعد القصة من البداية"),
-  allProfile: T("D'après toutes vos visites", "Across all your tours", "بناءً على كل جولاتك"),
-  noProfile: T("Faites une visite et vos choix dessineront votre profil.", "Take a tour and your choices will draw your profile.", "خُض جولة وسترسم اختياراتك ملفك."),
+  choose: T("Choisissez pour continuer l'histoire", "Choose to continue the story"),
+  journal: T("Carnet de route", "Logbook"),
+  journalEmpty: T("Vos décisions s'inscriront ici.", "Your decisions will be written here."),
+  yourChoice: T("Votre décision", "Your decision"),
+  skip: T("Afficher tout le texte", "Show full text"),
+  storyTour: T("Visite-histoire interactive", "Interactive story tour"),
+  choices: T("décisions", "decisions"),
+  yourPath: T("Votre chemin à travers le temps", "Your path through time"),
+  restart: T("Recommencer l'histoire", "Restart the story"),
+  allProfile: T("D'après toutes vos visites", "Across all your tours"),
+  noProfile: T("Faites une visite et vos choix dessineront votre profil.", "Take a tour and your choices will draw your profile."),
 };
 
 function countTraits(tour: Tour, picks: Record<number, number> | undefined) {
@@ -82,7 +82,7 @@ export function ToursPage() {
       <section className="profile-card" aria-label={t(ARCHETYPE_LABEL)}>
         <div>
           <p className="eyebrow">{t(ARCHETYPE_LABEL)}</p>
-          <h2>{any ? (dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced", "متوازن"))) : "—"}</h2>
+          <h2>{any ? (dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced"))) : "—"}</h2>
           <p className="muted small">{any ? t(S.allProfile) : t(S.noProfile)}</p>
         </div>
         <TraitBars c={all} />
@@ -332,8 +332,8 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (game.active || (e.target as HTMLElement).closest("input, textarea")) return;
-      const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
-      const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+      const fwd = "ArrowRight";
+      const back = "ArrowLeft";
       if (e.key === fwd) forward();
       if (e.key === back && step > -1) goStep(step - 1);
       if (e.key === "Escape") go("tours");
@@ -368,7 +368,7 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
     drawTicket({
       tour,
       lang,
-      profile: dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced", "متوازن")),
+      profile: dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced")),
       path: tour.stops.flatMap((s, i) => (s.choice && picks[i] !== undefined ? [{ year: s.year, trait: s.choice.options[picks[i]].trait }] : [])),
       crystals: earned.size,
       brand: t(UI.brand),
@@ -469,7 +469,7 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
                     <Typed key={`${step}-${lang}`} text={t(stop.text)} className="guide-text" onDone={() => setTextDone(true)} />
                     {textDone && step === total - 1 && falseMemory && (
                       <p className="guide-recall">
-                        {t(T("Et comme vous me l'avez dit en", "And as you told me in", "وكما قلتَ لي في"))} {falseMemory.year} :{" "}
+                        {t(T("Et comme vous me l'avez dit en", "And as you told me in"))} {falseMemory.year} :{" "}
                         {/* Anomaly: the guide quotes an option the visitor did NOT pick. */}
                         <Anomaly id="falsememory">« {t(falseMemory.label)} »</Anomaly>
                       </p>
@@ -498,7 +498,7 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
               <motion.div key="end" className="player-card ticket-wrap" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 <p className="eyebrow">{t(UI.tourEnd)}</p>
                 <h2 className="ending-title" style={{ color: dom ? TRAITS[dom].color : "var(--c)" }}>
-                  {dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced", "متوازن"))}
+                  {dom ? t(TRAITS[dom].name) : t(T("Équilibré·e", "Balanced"))}
                 </h2>
                 <Typed text={dom ? t(TRAITS[dom].ending) : t(BALANCED)} className="guide-text" />
                 <TraitBars c={counts} />
@@ -531,11 +531,11 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
                 </div>
                 <div className="row gap wrap center">
                   <button className="btn btn-accent" onClick={async () => download(await ticket(), `musee-des-nuits-${tour.id}.png`)}>
-                    <Download size={16} aria-hidden /> {t(T("Télécharger mon billet", "Download my ticket", "نزّل تذكرتي"))}
+                    <Download size={16} aria-hidden /> {t(T("Télécharger mon billet", "Download my ticket"))}
                   </button>
                   {canShareFiles() && (
                     <button className="btn" onClick={async () => share(await ticket(), `musee-des-nuits-${tour.id}.png`, t(tour.title))}>
-                      <Share2 size={16} aria-hidden /> {t(T("Partager", "Share", "مشاركة"))}
+                      <Share2 size={16} aria-hidden /> {t(T("Partager", "Share"))}
                     </button>
                   )}
                   <button
@@ -561,13 +561,13 @@ export function TourPlayer({ tour, step }: { tour: Tour; step: number }) {
       {!atStart && (
         <div className="player-nav">
           <button className="btn" onClick={() => goStep(step - 1)}>
-            <ArrowLeft size={18} aria-hidden className="flip-rtl" /> {t(UI.prev)}
+            <ArrowLeft size={18} aria-hidden /> {t(UI.prev)}
           </button>
           <span className="muted small hide-sm" aria-live="polite">
             {needsChoice && textDone ? t(S.choose) : t(UI.keyboard)}
           </span>
           <button className={`btn btn-accent ${needsChoice ? "is-waiting" : ""}`} disabled={atEnd} aria-disabled={needsChoice} onClick={forward}>
-            {t(UI.next)} <ArrowRight size={18} aria-hidden className="flip-rtl" />
+            {t(UI.next)} <ArrowRight size={18} aria-hidden />
           </button>
         </div>
       )}

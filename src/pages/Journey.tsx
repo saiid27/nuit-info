@@ -12,23 +12,21 @@ import { RELICS } from "../data/relics";
 import { KindIcon } from "../components/bits";
 
 const J = {
-  title: T("Le Voyage", "The Journey", "الرحلة"),
+  title: T("Le Voyage", "The Journey"),
   hint: T(
     "Faites défiler, glissez ou utilisez les flèches pour voyager d'une année à l'autre.",
     "Scroll, drag or use the arrow keys to travel from year to year.",
-    "مرّر أو اسحب أو استخدم الأسهم للسفر من سنة إلى أخرى.",
   ),
-  play: T("Voyage automatique", "Autopilot", "رحلة تلقائية"),
-  pause: T("Pause", "Pause", "إيقاف مؤقت"),
-  enter: T("Entrer dans", "Step into", "ادخل إلى"),
-  slider: T("Année de destination", "Destination year", "سنة الوصول"),
-  relics: T("Objets flottants de cette année", "Floating objects from this year", "أشياء طافية من هذه السنة"),
-  open: T("Cliquez pour voir l'œuvre", "Click to see the exhibit", "انقر لرؤية المعروض"),
-  loading: T("Ouverture du tunnel temporel…", "Opening the time tunnel…", "فتح النفق الزمني…"),
+  play: T("Voyage automatique", "Autopilot"),
+  pause: T("Pause", "Pause"),
+  enter: T("Entrer dans", "Step into"),
+  slider: T("Année de destination", "Destination year"),
+  relics: T("Objets flottants de cette année", "Floating objects from this year"),
+  open: T("Cliquez pour voir l'œuvre", "Click to see the exhibit"),
+  loading: T("Ouverture du tunnel temporel…", "Opening the time tunnel…"),
   noGl: T(
     "Votre navigateur ne peut pas afficher le tunnel 3D. Le plan du musée vous attend.",
     "Your browser can't display the 3D tunnel. The museum map is waiting for you.",
-    "لا يستطيع متصفحك عرض النفق ثلاثي الأبعاد. خريطة المتحف بانتظارك.",
   ),
 };
 
@@ -54,7 +52,7 @@ export function Journey({ startYear }: { startYear?: number }) {
       .then(({ TimeTunnel }) => {
         if (disposed || !canvas.current) return;
         try {
-          const tn = new TimeTunnel(canvas.current, { rooms: ROOMS, lang, reduceMotion, shift: lang === "ar" ? -0.14 : 0.14, onMove: (p) => setPos(p) });
+          const tn = new TimeTunnel(canvas.current, { rooms: ROOMS, lang, reduceMotion, shift: 0.14, onMove: (p) => setPos(p) });
           tunnel.current = tn;
           // arrive from a little before the start, as if landing
           tn.jumpTo(Math.max(0, startIdx - (reduceMotion ? 0 : 1.6)));
@@ -126,7 +124,7 @@ export function Journey({ startYear }: { startYear?: number }) {
       setMoved(true);
       setAuto(false);
       const dy = drag.y - e.clientY;
-      const dx = (drag.x - e.clientX) * (lang === "ar" ? -1 : 1);
+      const dx = drag.x - e.clientX;
       tunnel.current.setTarget(drag.t0 + (Math.abs(dy) > Math.abs(dx) ? dy : dx) / 90);
     };
     const up = (e: PointerEvent) => {
@@ -157,8 +155,8 @@ export function Journey({ startYear }: { startYear?: number }) {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (game.active || (e.target as HTMLElement).closest("input, textarea, [role=dialog]")) return;
-      const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
-      const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+      const fwd = "ArrowRight";
+      const back = "ArrowLeft";
       const map: Record<string, number> = { [fwd]: 1, ArrowDown: 1, [back]: -1, ArrowUp: -1, PageDown: 5, PageUp: -5 };
       if (e.key in map) {
         e.preventDefault();
@@ -274,7 +272,7 @@ export function Journey({ startYear }: { startYear?: number }) {
 
       <div className="journey-controls">
         <button className="icon-btn" onClick={() => (setAuto(false), nudge(-1))} aria-label={t(UI.prev)} disabled={idx === 0}>
-          <ArrowLeft size={18} className="flip-rtl" />
+          <ArrowLeft size={18} />
         </button>
         <button className="btn" onClick={() => setAuto((a) => !a)} aria-pressed={auto}>
           {auto ? <Pause size={16} aria-hidden /> : <Play size={16} aria-hidden />} {auto ? t(J.pause) : t(J.play)}
@@ -298,7 +296,7 @@ export function Journey({ startYear }: { startYear?: number }) {
           <span className="mono small">2046</span>
         </label>
         <button className="icon-btn" onClick={() => (setAuto(false), nudge(1))} aria-label={t(UI.next)} disabled={idx === ROOMS.length - 1}>
-          <ArrowRight size={18} className="flip-rtl" />
+          <ArrowRight size={18} />
         </button>
       </div>
     </div>

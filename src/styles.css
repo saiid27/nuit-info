@@ -19,10 +19,6 @@
   --header-h: 62px;
   color-scheme: dark;
 }
-:root[lang="ar"] {
-  --display: "Cairo", "Fraunces Variable", serif;
-  --ui: "Cairo", system-ui, sans-serif;
-}
 :root[data-contrast="high"] {
   --muted: #ffffff;
   --line: rgba(255, 255, 255, 0.55);
@@ -47,9 +43,6 @@ body {
   font-family: var(--ui);
   line-height: 1.55;
   overflow-x: hidden;
-}
-:root[lang="ar"] body {
-  line-height: 1.8;
 }
 h1,
 h2,
@@ -123,9 +116,6 @@ canvas {
 }
 .skip:focus {
   top: 12px;
-}
-[dir="rtl"] .flip-rtl {
-  transform: scaleX(-1);
 }
 main {
   outline: none;
@@ -343,9 +333,6 @@ button.chip {
   background: linear-gradient(90deg, var(--cyan), var(--gold));
   border-radius: 99px;
 }
-[dir="rtl"] .memory-fill {
-  background: linear-gradient(270deg, var(--cyan), var(--gold));
-}
 .lang-quick {
   display: flex;
   border: 1px solid var(--line);
@@ -503,10 +490,6 @@ button.chip {
   align-items: center;
   gap: 8px;
 }
-:root[lang="ar"] .eyebrow {
-  letter-spacing: 0;
-  font-size: 0.85rem;
-}
 .big-num {
   font-family: var(--display);
   font-size: clamp(2rem, 4vw, 3rem);
@@ -568,9 +551,6 @@ button.chip {
 .hero-title {
   font-size: clamp(2.6rem, 8vw, 6rem);
   letter-spacing: -0.02em;
-}
-:root[lang="ar"] .hero-title {
-  letter-spacing: 0;
 }
 .prompt {
   margin: 28px 0;
@@ -1031,9 +1011,6 @@ button.chip {
   font-size: clamp(1.1rem, 1.9vw, 1.4rem);
   line-height: 1.6;
 }
-:root[lang="ar"] .curator-text {
-  line-height: 1.9;
-}
 .twist-note {
   color: #ff9ff3;
   font-style: italic;
@@ -1082,9 +1059,6 @@ button.chip {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-}
-:root[lang="ar"] .exhibit-kind {
-  letter-spacing: 0;
 }
 .exhibit-date {
   margin-inline-start: auto;
@@ -1494,9 +1468,6 @@ input[type="range"] {
   font-size: 0.92rem;
   min-height: 140px;
 }
-:root[lang="ar"] .chat-log {
-  font-family: var(--ui);
-}
 .chat-msg {
   max-width: 88%;
   padding: 10px 14px;
@@ -1657,9 +1628,6 @@ input[type="range"] {
 .neuron-label.on {
   fill: var(--a, var(--gold));
   font-weight: 700;
-}
-[dir="rtl"] .neurons-svg {
-  direction: ltr;
 }
 .neuron-inputs {
   display: flex;
@@ -1853,9 +1821,6 @@ input[type="range"] {
   height: 180px;
   padding: 8px 0 0;
 }
-[dir="rtl"] .bars {
-  direction: ltr;
-}
 .bar {
   flex: 1;
   height: 100%;
@@ -1951,9 +1916,6 @@ input[type="range"] {
 .dial-range {
   width: min(300px, 100%);
 }
-[dir="rtl"] .dial-range {
-  direction: ltr;
-}
 
 .memory-grid {
   display: grid;
@@ -2040,9 +2002,6 @@ input[type="range"] {
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.12) 50%, rgba(126, 249, 255, 0.12) 50%);
   border-radius: 99px;
 }
-[dir="rtl"] .tour-timeline {
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0.12) 50%, rgba(126, 249, 255, 0.12) 50%);
-}
 .tour-timeline span {
   position: absolute;
   top: 3px;
@@ -2102,9 +2061,6 @@ input[type="range"] {
   height: 26px;
   border-radius: 99px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 50%, rgba(126, 249, 255, 0.12) 50%);
-}
-[dir="rtl"] .player-track {
-  background: linear-gradient(270deg, rgba(255, 255, 255, 0.1) 50%, rgba(126, 249, 255, 0.12) 50%);
 }
 .track-dot {
   position: absolute;
@@ -2460,9 +2416,6 @@ input[type="range"] {
 .story-opt:hover:not(:disabled) {
   border-color: var(--t);
   transform: translateX(4px);
-}
-[dir="rtl"] .story-opt:hover:not(:disabled) {
-  transform: translateX(-4px);
 }
 .story-opt:disabled {
   cursor: default;
@@ -3043,9 +2996,6 @@ kbd {
   color: #1b1533;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
-[dir="rtl"] .mascot-bubble {
-  border-radius: 18px 18px 18px 4px;
-}
 .mascot-bubble .muted {
   color: #6b6290;
 }
@@ -3361,9 +3311,6 @@ kbd {
 .era-flat .room-title {
   text-shadow: 1px 1px 0 color-mix(in srgb, var(--a) 70%, #000), 2px 2px 0 color-mix(in srgb, var(--a) 60%, #000), 3px 3px 0 color-mix(in srgb, var(--a) 50%, #000), 4px 4px 0 color-mix(in srgb, var(--a) 40%, #000), 5px 5px 0 color-mix(in srgb, var(--a) 30%, #000), 6px 6px 0 color-mix(in srgb, var(--a) 20%, #000);
 }
-[dir="rtl"] .era-flat .room-title {
-  text-shadow: -1px 1px 0 color-mix(in srgb, var(--a) 70%, #000), -2px 2px 0 color-mix(in srgb, var(--a) 60%, #000), -3px 3px 0 color-mix(in srgb, var(--a) 50%, #000), -4px 4px 0 color-mix(in srgb, var(--a) 40%, #000);
-}
 .era-flat .artifact,
 .era-flat .n2i,
 .era-flat .quiz-opt,
@@ -3546,15 +3493,6 @@ kbd {
   opacity: 0.85;
 }
 
-/* Monospace fonts have no Arabic glyphs: Cairo keeps letters joined, tabular digits keep numbers aligned. */
-:root[lang="ar"] .mono,
-:root[lang="ar"] .bug-int,
-:root[lang="ar"] .bug-date {
-  font-family: "Cairo", var(--mono);
-  font-feature-settings: "tnum";
-  letter-spacing: 0;
-}
-
 /* ═════════════════════ the journey (3D time tunnel) ═════════════════════ */
 .journey {
   position: relative;
@@ -3671,9 +3609,6 @@ kbd {
   align-items: center;
   gap: 8px;
   min-width: 0;
-}
-[dir="rtl"] .journey-range input {
-  direction: rtl;
 }
 @media (max-width: 560px) {
   .journey-range .mono {

@@ -109,7 +109,7 @@ export function Hall() {
           {night && (
             <p className="night-clock" role="timer" aria-live="off">
               <Sunrise size={16} aria-hidden />
-              {t(T("Nuit en cours · lever du soleil dans", "Night in progress · sunrise in", "الليلة جارية · شروق الشمس بعد"))}{" "}
+              {t(T("Nuit en cours · lever du soleil dans", "Night in progress · sunrise in"))}{" "}
               <strong className="mono">
                 {night.h} h {String(night.m).padStart(2, "0")}
               </strong>
@@ -127,13 +127,13 @@ export function Hall() {
           <TypedPrompt />
           <div className="row gap wrap">
             <a className="btn btn-accent btn-lg" href={href("voyage")}>
-              {t(UI.enter)} <ArrowRight size={18} aria-hidden className="flip-rtl" />
+              {t(UI.enter)} <ArrowRight size={18} aria-hidden />
             </a>
             <a className="btn btn-ghost btn-lg" href={href("tours")}>
               {t(UI.startTour)}
             </a>
             <a className="btn btn-ghost btn-lg" href={href(`room/${ROOMS[Math.floor(Math.random() * ROOMS.length)].year}`)}>
-              <Shuffle size={18} aria-hidden /> {t(T("Surprenez-moi", "Surprise me", "فاجئني"))}
+              <Shuffle size={18} aria-hidden /> {t(T("Surprenez-moi", "Surprise me"))}
             </a>
           </div>
         </div>
@@ -141,18 +141,17 @@ export function Hall() {
 
       <section className="section spiral-section">
         <div className="spiral-intro">
-          <p className="eyebrow">{t(T("Plan vivant", "Living map", "خريطة حيّة"))}</p>
-          <h2 className="section-title">{t(T("La spirale du temps", "The spiral of time", "دوّامة الزمن"))}</h2>
+          <p className="eyebrow">{t(T("Plan vivant", "Living map"))}</p>
+          <h2 className="section-title">{t(T("La spirale du temps", "The spiral of time"))}</h2>
           <p className="lead">
             {t(
               T(
                 "Le musée s'enroule autour de 2006, la veille de la première Nuit. Chaque point est une salle ; plus on s'éloigne du centre, plus on avance dans le temps. Le portail doré de 2026 sépare l'archive des souvenirs du futur, en pointillés.",
                 "The museum coils around 2006, the eve of the first Night. Each dot is a room; the further from the centre, the further in time. The golden 2026 portal separates the archive from the dotted future memories.",
-                "يلتفّ المتحف حول 2006، عشية الليلة الأولى. كل نقطة قاعة؛ وكلما ابتعدت عن المركز تقدّمت في الزمن. تفصل بوابة 2026 الذهبية الأرشيف عن ذكريات المستقبل المنقّطة.",
               ),
             )}
           </p>
-          <p className="muted small">{t(T("Astuce : Ctrl+K pour chercher une année ou un mot.", "Tip: Ctrl+K to search a year or a word.", "نصيحة: Ctrl+K للبحث عن سنة أو كلمة."))}</p>
+          <p className="muted small">{t(T("Astuce : Ctrl+K pour chercher une année ou un mot.", "Tip: Ctrl+K to search a year or a word."))}</p>
         </div>
         <Spiral />
       </section>
@@ -225,7 +224,7 @@ export function Hall() {
           [ROOMS.length, UI.statRooms],
           [TOURS.length, UI.statTours],
           [20, UI.statNights],
-          [3, UI.statLangs],
+          [2, UI.statLangs],
         ].map(([n, l], i) => (
           <div key={i} className="stat">
             <span className="big-num">{n as number}</span>

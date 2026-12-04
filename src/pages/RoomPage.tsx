@@ -173,8 +173,8 @@ export function RoomPage({ year, focus }: { year: number; focus?: number }) {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (game.active || el.closest("input, textarea, [role=group], svg")) return;
-      const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight";
-      const back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+      const fwd = "ArrowRight";
+      const back = "ArrowLeft";
       if (e.key === fwd && next) go(`room/${next.year}`);
       if (e.key === back && prev) go(`room/${prev.year}`);
     };
@@ -313,7 +313,7 @@ export function RoomPage({ year, focus }: { year: number; focus?: number }) {
 
             <section className="room-tours" aria-labelledby="room-tours-title">
               <h2 id="room-tours-title" className="eyebrow">
-                {t({ fr: "Les histoires qui passent par cette salle", en: "Stories passing through this room", ar: "القصص التي تمرّ بهذه القاعة" })}
+                {t({ fr: "Les histoires qui passent par cette salle", en: "Stories passing through this room" })}
               </h2>
               <ul>
                 {toursThrough(r.year).map((tour) => {
@@ -355,7 +355,7 @@ export function RoomPage({ year, focus }: { year: number; focus?: number }) {
             <nav className="corridor" aria-label={t(UI.navMap)}>
               {prev ? (
                 <a href={href(`room/${prev.year}`)} className="corridor-link prev">
-                  <ArrowLeft size={18} aria-hidden className="flip-rtl" />
+                  <ArrowLeft size={18} aria-hidden />
                   <span>
                     <small>{t(UI.prevRoom)}</small>
                     <strong>
@@ -377,7 +377,7 @@ export function RoomPage({ year, focus }: { year: number; focus?: number }) {
                       <span className="mono">{next.year}</span> {t(next.title)}
                     </strong>
                   </span>
-                  <ArrowRight size={18} aria-hidden className="flip-rtl" />
+                  <ArrowRight size={18} aria-hidden />
                 </a>
               ) : (
                 <a href={href("tours")} className="corridor-link next">
@@ -385,7 +385,7 @@ export function RoomPage({ year, focus }: { year: number; focus?: number }) {
                     <small>{t(UI.navTours)}</small>
                     <strong>{t(UI.toursTitle)}</strong>
                   </span>
-                  <ArrowRight size={18} aria-hidden className="flip-rtl" />
+                  <ArrowRight size={18} aria-hidden />
                 </a>
               )}
             </nav>

@@ -7,7 +7,7 @@ import { T } from "../types";
 export function Chronoscope({ year }: { year: number }) {
   const { t, visited } = useApp();
   return (
-    <nav className="chrono" aria-label={t(T("Chronoscope : sauter vers une année", "Chronoscope: jump to a year", "المنظار الزمني: انتقل إلى سنة"))}>
+    <nav className="chrono" aria-label={t(T("Chronoscope : sauter vers une année", "Chronoscope: jump to a year"))}>
       <span className="chrono-edge mono">2006</span>
       <ol>
         {ROOMS.map((r) => (

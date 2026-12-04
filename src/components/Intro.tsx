@@ -6,9 +6,9 @@ import { T } from "../types";
 
 /** The time jump, replayed once per session on arrival: a terminal, a crash, a warp, a landing. */
 const LINES = [
-  T("> connexion à une IA obscure… ok", "> connecting to an obscure AI… ok", "> الاتصال بذكاء اصطناعي غامض… تم"),
-  T("> montre-moi ce que l'humanité aura réussi en 2046", "> show me what humanity will have achieved by 2046", "> أرِني ما ستكون البشرية قد حققته في 2046"),
-  T("ERREUR : TEMPORAL_OVERFLOW (int32)", "ERROR: TEMPORAL_OVERFLOW (int32)", "خطأ: TEMPORAL_OVERFLOW (int32)"),
+  T("> connexion à une IA obscure… ok", "> connecting to an obscure AI… ok"),
+  T("> montre-moi ce que l'humanité aura réussi en 2046", "> show me what humanity will have achieved by 2046"),
+  T("ERREUR : TEMPORAL_OVERFLOW (int32)", "ERROR: TEMPORAL_OVERFLOW (int32)"),
 ];
 const PAL = { bg: ["#000000", "#05071a"] as [string, string], accent: "#7ef9ff", accent2: "#ffd23f", ink: "#ffffff" };
 
@@ -84,14 +84,14 @@ export function Intro({ onDone }: { onDone: () => void }) {
           <motion.div key="land" className="intro-land" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
             <p className="mono">2046 → 2026</p>
             <p className="intro-land-text">
-              {t(T("…vous êtes revenu. Vos souvenirs s'effacent déjà.", "…you're back. Your memories are already fading.", "…لقد عدت. ذكرياتك بدأت تتلاشى بالفعل."))}
+              {t(T("…vous êtes revenu. Vos souvenirs s'effacent déjà.", "…you're back. Your memories are already fading."))}
             </p>
-            <p className="mono intro-mem">{t(T("Mémoire du futur : 12 %", "Memory of the future: 12%", "ذاكرة المستقبل: 12%"))}</p>
+            <p className="mono intro-mem">{t(T("Mémoire du futur : 12 %", "Memory of the future: 12%"))}</p>
           </motion.div>
         )}
       </AnimatePresence>
       <button className="intro-skip" onClick={onDone}>
-        {t(T("Passer l'intro", "Skip intro", "تخطَّ المقدمة"))} · Esc
+        {t(T("Passer l'intro", "Skip intro"))} · Esc
       </button>
     </motion.div>
   );

@@ -12,9 +12,8 @@ export async function drawTicket(opts: { tour: Tour; lang: Lang; profile: string
   c.width = W;
   c.height = H;
   const g = c.getContext("2d")!;
-  const rtl = lang === "ar";
-  const display = rtl ? "Cairo" : "Fraunces Variable";
-  const ui = rtl ? "Cairo" : "Space Grotesk Variable";
+  const display = "Fraunces Variable";
+  const ui = "Space Grotesk Variable";
 
   // night sky
   const bg = g.createLinearGradient(0, 0, W, H);
@@ -53,9 +52,8 @@ export async function drawTicket(opts: { tour: Tour; lang: Lang; profile: string
   g.stroke();
   g.setLineDash([]);
 
-  g.direction = rtl ? "rtl" : "ltr";
-  g.textAlign = rtl ? "right" : "left";
-  const tx = rtl ? x0 + w - 290 : x0 + 40;
+  g.textAlign = "left";
+  const tx = x0 + 40;
   g.fillStyle = tour.color;
   g.font = `600 24px ${ui}`;
   g.fillText(brand.toUpperCase(), tx, y0 + 60);
@@ -81,7 +79,7 @@ export async function drawTicket(opts: { tour: Tour; lang: Lang; profile: string
   g.fillRect(lx + lw / 2 - 2, ly - 18, 4, 36);
   tour.stops.forEach((s) => {
     const k = (s.year - 2006) / 40;
-    const px = rtl ? lx + lw - k * lw : lx + k * lw;
+    const px = lx + k * lw;
     const p = path.find((q) => q.year === s.year);
     g.fillStyle = p ? TRAITS[p.trait].color : "rgba(255,255,255,0.55)";
     g.beginPath();
@@ -97,9 +95,9 @@ export async function drawTicket(opts: { tour: Tour; lang: Lang; profile: string
   g.font = `500 20px ui-monospace, Menlo, monospace`;
   g.textAlign = "left";
   g.direction = "ltr";
-  g.fillText(rtl ? "2046" : "2006", lx, ly + 44);
+  g.fillText("2006", lx, ly + 44);
   g.textAlign = "right";
-  g.fillText(rtl ? "2006" : "2046", lx + lw, ly + 44);
+  g.fillText("2046", lx + lw, ly + 44);
 
   // stub
   g.textAlign = "center";
@@ -108,8 +106,7 @@ export async function drawTicket(opts: { tour: Tour; lang: Lang; profile: string
   g.fillText(String(crystals), x0 + w - 125, y0 + 290);
   g.fillStyle = "#ffffff";
   g.font = `500 22px ${ui}`;
-  g.direction = rtl ? "rtl" : "ltr";
-  g.fillText(lang === "fr" ? "cristaux" : lang === "en" ? "crystals" : "بلّورات", x0 + w - 125, y0 + 330);
+  g.fillText(lang === "fr" ? "cristaux" : "crystals", x0 + w - 125, y0 + 330);
   g.font = `500 18px ui-monospace, Menlo, monospace`;
   g.fillStyle = "#9aa3c7";
   g.fillText("2006 ⟶ 2046", x0 + w - 125, y0 + h - 40);

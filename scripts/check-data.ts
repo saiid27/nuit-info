@@ -3,12 +3,12 @@ import { TOURS } from "../src/data/tours";
 import { ANOMALIES } from "../src/anomalies";
 import { UI, formatDate } from "../src/i18n";
 const issues: string[] = [];
-const isL = (v: any) => v && typeof v === "object" && "fr" in v && "en" in v && "ar" in v;
+const isL = (v: any) => v && typeof v === "object" && "fr" in v && "en" in v;
 const walk = (v: any, path: string) => {
   if (isL(v)) {
-    for (const k of ["fr", "en", "ar"]) if (!v[k] || !String(v[k]).trim()) issues.push(`empty ${k} at ${path}`);
-    if (/[a-zA-Z]{4,}/.test(v.ar.replace(/(Wikipedia|ChatGPT|Jeopardy!?|DeepSeek-R1|TensorFlow|OpenAI|ResNet|AlexNet|word2vec|Docker|Stable Diffusion|Midjourney|DALL·E|GPT|Claude|Llama|Mistral AI|Casgevy|Leela Zero|LICIACube|OpenStreetMap|Minecraft|Tetris|Pac-Man|Noz vat|Fanaanal ak jàmm|Iḍ ameggaz|Linux|Hope|Siraj|Noor|SMS|USSD|HTTPS|Let's Encrypt|SupNum|CRISPR|M-Pesa|Copilot|GitHub|Asobo|Ctrl|KPS|START|Esc|Tab|Bluetooth|Google|IBM|MSF|CNIL|NIF|DART|ISS|Pixel|ESA|SAP|Watson|Siri|JWST|Webb|Koch|Moussa|Sycamore|Copernicus|Tiangong|LIGO|Kepler|Philae|Rosetta|ImageNet|Ingenuity|Artemis|Curiosity|Perseverance|Apophis|ITER|Halicin|abaucin|Wolof|Matrix|MATRIX)/gi, "")))
-      issues.push(`latin text in AR at ${path}: ${v.ar.slice(0, 60)}`);
+    for (const k of ["fr", "en"]) if (!v[k] || !String(v[k]).trim()) issues.push(`empty ${k} at ${path}`);
+    // the interface is bilingual: an object with a third language is a leftover
+    if (Object.keys(v).length !== 2) issues.push(`unexpected language keys at ${path}: ${Object.keys(v)}`);
     return;
   }
   if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${path}[${i}]`));
@@ -40,11 +40,8 @@ TOURS.forEach((t) => {
 walk(ANOMALIES, "anomalies");
 walk(UI, "UI");
 console.log(`${ROOMS.length} rooms, ${TOURS.length} tours, ${TOURS.reduce((a, t) => a + t.stops.filter((s) => s.choice).length, 0)} choices, ${ANOMALIES.length} anomalies`);
-// Proper names are allowed in Arabic text; everything else is a real issue.
-const real = issues.filter((i) => !i.startsWith("latin text in AR"));
-issues.filter((i) => i.startsWith("latin text in AR")).forEach((i) => console.log("note:", i));
-if (real.length) {
-  console.error(real.join("\n"));
+if (issues.length) {
+  console.error(issues.join("\n"));
   process.exit(1);
 }
 console.log("✓ content audit passed");

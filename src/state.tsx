@@ -40,7 +40,6 @@ function load(): Partial<Settings & Progress> {
 
 function initialLang(): Lang {
   const nav = (typeof navigator !== "undefined" && navigator.language) || "fr";
-  if (nav.startsWith("ar")) return "ar";
   if (nav.startsWith("en")) return "en";
   return "fr";
 }
@@ -58,7 +57,7 @@ const SettingsCtx = createContext<Ctx | null>(null);
 export function SettingsProvider({ children }: { children: ReactNode }) {
   const saved = useMemo(load, []);
   const [settings, setSettings] = useState<Settings>({
-    lang: saved.lang ?? initialLang(),
+    lang: saved.lang === "fr" || saved.lang === "en" ? saved.lang : initialLang(),
     reduceMotion: saved.reduceMotion ?? prefersReduced(),
     contrast: saved.contrast ?? false,
     textScale: saved.textScale ?? 1,
@@ -86,7 +85,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const html = document.documentElement;
     html.lang = settings.lang;
-    html.dir = settings.lang === "ar" ? "rtl" : "ltr";
+    html.dir = "ltr";
     html.dataset.contrast = settings.contrast ? "high" : "normal";
     html.dataset.motion = settings.reduceMotion ? "reduce" : "full";
     html.style.fontSize = `${settings.textScale * 100}%`;

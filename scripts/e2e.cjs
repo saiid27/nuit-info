@@ -69,6 +69,21 @@ const wait = (p, ms) => p.waitForTimeout(ms);
 
   const p = await newPage();
 
+  // ── A visitor who had chosen Arabic before falls back to FR/EN with no right-to-left leftovers
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: "ar" });
+    await ctx.addInitScript(() => {
+      sessionStorage.setItem("musee-des-nuits:intro", "1");
+      localStorage.setItem("musee-des-nuits:v1", JSON.stringify({ lang: "ar" }));
+    });
+    const q = await ctx.newPage();
+    await q.goto(BASE + "#/room/2012");
+    await wait(q, 900);
+    const st = await q.evaluate(() => ({ lang: document.documentElement.lang, dir: document.documentElement.dir, btns: document.querySelectorAll(".lang-quick button").length }));
+    check("only FR/EN offered; old Arabic setting falls back", ["fr", "en"].includes(st.lang) && st.dir === "ltr" && st.btns === 2, JSON.stringify(st));
+    await ctx.close();
+  }
+
   // ── Hall
   await p.goto(BASE + "#/");
   await wait(p, 1500);
@@ -99,7 +114,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   check("flight lands and clears", (await p.locator(".flight.is-on").count()) === 0 && p.url().endsWith("room/2030"));
 
   // ── Every room, every language
-  for (const lang of ["fr", "en", "ar"]) {
+  for (const lang of ["fr", "en"]) {
     await p.evaluate((l) => {
       const s = JSON.parse(localStorage.getItem("musee-des-nuits:v1") || "{}");
       localStorage.setItem("musee-des-nuits:v1", JSON.stringify({ ...s, lang: l, mascotLevel: 0 }));
@@ -116,7 +131,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
         chrono: document.querySelectorAll(".chrono li").length === 41,
         dir: document.documentElement.dir,
       }));
-      if (!ok.title || !ok.ex || !ok.art || !ok.chrono || ok.dir !== (lang === "ar" ? "rtl" : "ltr")) bad.push(`${y}:${JSON.stringify(ok)}`);
+      if (!ok.title || !ok.ex || !ok.art || !ok.chrono || ok.dir !== "ltr") bad.push(`${y}:${JSON.stringify(ok)}`);
     }
     check(`41 rooms render complete in ${lang}`, bad.length === 0, bad.join(" "));
   }
@@ -335,7 +350,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
 
   // ── Mobile layout
   {
-    const m = await newPage({ viewport: { width: 375, height: 760 }, locale: "ar" });
+    const m = await newPage({ viewport: { width: 375, height: 760 }, locale: "en-US" });
     const over = [];
     for (const h of ["", "map", "tours", "about", "anomalies", "room/2012", "room/2029", "room/2041", "tour/south?step=3"]) {
       await m.goto(BASE + "#/" + h);
@@ -343,8 +358,8 @@ const wait = (p, ms) => p.waitForTimeout(ms);
       const sw = await m.evaluate(() => document.documentElement.scrollWidth);
       if (sw > 376) over.push(`${h}:${sw}`);
     }
-    check("no horizontal scroll at 375 px (Arabic)", over.length === 0, over.join(" "));
-    await shot(m, "mobile-ar.png", true);
+    check("no horizontal scroll at 375 px (English)", over.length === 0, over.join(" "));
+    await shot(m, "mobile-en.png", true);
   }
 
   // ── Accessibility (axe-core)

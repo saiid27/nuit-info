@@ -12,14 +12,14 @@ const bus = new EventTarget();
 export const openPalette = () => bus.dispatchEvent(new Event("open"));
 
 const P = {
-  ph: T("Une année, un mot, une visite… (ex. 2016, Mars, ChatGPT)", "A year, a word, a tour… (e.g. 2016, Mars, ChatGPT)", "سنة، كلمة، جولة… (مثل 2016، المريخ، ChatGPT)"),
-  none: T("Aucun souvenir ne correspond.", "No memory matches.", "لا توجد ذكرى مطابقة."),
-  dossier: T("Dossier des anomalies", "Anomaly case file", "ملف الشذوذات"),
-  title: T("Aller à…", "Go to…", "انتقل إلى…"),
+  ph: T("Une année, un mot, une visite… (ex. 2016, Mars, ChatGPT)", "A year, a word, a tour… (e.g. 2016, Mars, ChatGPT)"),
+  none: T("Aucun souvenir ne correspond.", "No memory matches."),
+  dossier: T("Dossier des anomalies", "Anomaly case file"),
+  title: T("Aller à…", "Go to…"),
 };
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const all = (l: L) => `${l.fr} ${l.en} ${l.ar}`;
+const all = (l: L) => `${l.fr} ${l.en}`;
 
 type Item = { id: string; kind: "page" | "room" | "tour"; label: string; sub: string; path: string; hay: string };
 

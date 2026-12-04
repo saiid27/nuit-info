@@ -1,7 +1,7 @@
-export type Lang = "fr" | "en" | "ar";
+export type Lang = "fr" | "en";
 /** A trilingual string. */
-export type L = { fr: string; en: string; ar: string };
-export const T = (fr: string, en: string, ar: string): L => ({ fr, en, ar });
+export type L = { fr: string; en: string };
+export const T = (fr: string, en: string): L => ({ fr, en });
 
 export type SceneKind =
   | "constellation" // nodes + links (networks, neural nets)
@@ -99,8 +99,8 @@ export type Tour = {
 export type Era = "gloss" | "flat" | "neon" | "holo";
 export const eraOf = (year: number): Era => (year <= 2010 ? "gloss" : year <= 2016 ? "flat" : year <= 2026 ? "neon" : "holo");
 export const ERA_NAMES: Record<Era, L> = {
-  gloss: T("Ère du Web 2.0 brillant", "Glossy Web 2.0 era", "حقبة الويب 2.0 اللامع"),
-  flat: T("Ère du design plat", "Flat design era", "حقبة التصميم المسطّح"),
-  neon: T("Ère du verre et des néons", "Glass & neon era", "حقبة الزجاج والنيون"),
-  holo: T("Ère holographique", "Holographic era", "الحقبة الهولوغرافية"),
+  gloss: T("Ère du Web 2.0 brillant", "Glossy Web 2.0 era"),
+  flat: T("Ère du design plat", "Flat design era"),
+  neon: T("Ère du verre et des néons", "Glass & neon era"),
+  holo: T("Ère holographique", "Holographic era"),
 };

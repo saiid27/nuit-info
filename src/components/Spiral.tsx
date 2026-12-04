@@ -18,7 +18,7 @@ export function Spiral() {
   const h = hover !== null ? ROOMS.find((r) => r.year === hover) : null;
   return (
     <figure className="spiral">
-      <svg viewBox="0 0 600 600" role="group" aria-label={t(T("Spirale du temps", "Spiral of time", "دوّامة الزمن"))}>
+      <svg viewBox="0 0 600 600" role="group" aria-label={t(T("Spirale du temps", "Spiral of time"))}>
         <defs>
           <linearGradient id="spg" x1="0" x2="1">
             <stop offset="0" stopColor="#ffd23f" />
@@ -68,7 +68,7 @@ export function Spiral() {
             <small>{t(h.tagline)}</small>
           </>
         ) : (
-          <small className="muted">{t(T("Survolez ou tabulez sur la spirale, puis entrez dans une année.", "Hover or tab over the spiral, then step into a year.", "مرّر أو تنقّل على الدوّامة، ثم ادخل سنة."))}</small>
+          <small className="muted">{t(T("Survolez ou tabulez sur la spirale, puis entrez dans une année.", "Hover or tab over the spiral, then step into a year."))}</small>
         )}
       </figcaption>
     </figure>

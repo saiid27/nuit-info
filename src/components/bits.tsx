@@ -11,4 +11,4 @@ export function KindIcon({ kind, size = 18 }: { kind: ExhibitKind; size?: number
   return <I size={size} aria-hidden />;
 }
 
-export const fmt = (n: number, lang: string) => n.toLocaleString(lang === "ar" ? "ar-u-nu-latn" : lang);
+export const fmt = (n: number, lang: string) => n.toLocaleString(lang);

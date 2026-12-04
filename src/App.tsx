@@ -77,9 +77,9 @@ class TimeFault extends Component<{ children: ReactNode }, { err: boolean }> {
     return (
       <div className="page" role="alert">
         <h1 className="glitch-text" data-text="Faille temporelle · Temporal fault">
-          Faille temporelle · Temporal fault · خلل زمني
+          Faille temporelle · Temporal fault
         </h1>
-        <p className="lead">Ce souvenir n'a pas pu se charger. · This memory could not load. · تعذّر تحميل هذه الذكرى.</p>
+        <p className="lead">Ce souvenir n'a pas pu se charger. · This memory could not load.</p>
         <a className="btn btn-accent" href="#/" onClick={() => setTimeout(() => location.reload(), 0)}>
           ↺ 2026
         </a>

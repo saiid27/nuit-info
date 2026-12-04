@@ -1,5 +1,5 @@
 // Layout check on 13 screen sizes (320×568 → 3440×1440, incl. landscape phone) × 9 pages.
-// Usage: node scripts/screens.cjs <out-dir> [fr|en|ar]   (needs Playwright; CHROME=… for playwright-core)
+// Usage: node scripts/screens.cjs <out-dir> [fr|en]   (needs Playwright; CHROME=… for playwright-core)
 let pw; try { pw = require('playwright'); } catch { pw = require('playwright-core'); }
 const { chromium } = pw;
 const http = require('http'), fs = require('fs'), path = require('path');

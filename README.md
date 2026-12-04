@@ -35,7 +35,7 @@ A prompt typed into an obscure AI threw you to 2046. You came back with one miss
 - **Offline-first:** a service worker generated from the final bundle caches the whole museum on the first visit. If the network drops, Noctua reminds you of 2029's Great Silence: the museum keeps working.
 - **Installable** (web app manifest, icons), with a social preview image and a "temporal fault" screen instead of a blank page if anything crashes.
 - **Accessibility:**
-  - French, English and Arabic (with right-to-left layout)
+  - French and English
   - high contrast, text size, reduced motion (canvas animations stop)
   - keyboard navigation (← → between rooms and tour stops), screen-reader labels
 - **Privacy and sobriety:** no trackers, no server, no images. Progress is kept in `localStorage`.
@@ -45,7 +45,7 @@ A prompt typed into an obscure AI threw you to 2046. You came back with one miss
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # content audit: 41 rooms, 11 tours, 46 decisions, 9 anomalies, every string in FR/EN/AR
+npm test         # content audit: 41 rooms, 11 tours, 46 decisions, 9 anomalies, every string in FR/EN
 npm run build    # static site in dist/ (hash routing + offline service worker, deployable anywhere)
 npm run e2e      # 64 end-to-end checks
 node scripts/screens.cjs out fr   # layout check on 13 screen sizes × 9 pages (overflow, overlaps, clipped text, off-screen controls) on dist/ (needs Playwright + Chromium; axe-core optional)
@@ -53,7 +53,7 @@ node scripts/screens.cjs out fr   # layout check on 13 screen sizes × 9 pages (
 
 `npm run e2e` checks:
 - the intro, plus the Hall's spiral and ribbon
-- all 41 rooms in all 3 languages, including the right-to-left direction in Arabic
+- all 41 rooms in both languages
 - every interactive object (13 types)
 - keyboard navigation
 - all 9 anomalies and the case file
@@ -62,18 +62,18 @@ node scripts/screens.cjs out fr   # layout check on 13 screen sizes × 9 pages (
 - Ctrl+K search
 - Pingu (key capture, fish, Esc)
 - **offline mode after a first visit**
-- no horizontal scroll at 375 px in Arabic
+- no horizontal scroll at 375 px
 - an **axe-core WCAG 2 A/AA scan** (no serious or critical issues)
 - no console errors
 
-The axe scan also passes in Arabic, in high contrast, and at 130 % text size with reduced motion.
+The axe scan also passes in high contrast and at 130 % text size with reduced motion.
 
 **Deploy.**
 - **Any static host** (Vercel, Netlify, Cloudflare Pages, GitHub Pages): build command `npm run build`, output folder `dist`. No rewrites are needed (hash routing, relative `base`).
 - **Live site: https://saiid27.github.io/nuit-info/**, served by GitHub Pages from the `gh-pages` branch. The workflow (`.github/workflows/pages.yml`) runs `npm test`, builds with the site URL and republishes `gh-pages` on every push to `voyage-3d` (the default branch) or `main`.
 - **Social previews:** set `SITE_URL=https://your-domain` at build time so the preview image has an absolute URL.
 
-Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space Grotesk / Cairo (OFL, bundled).
+Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space Grotesk (OFL, bundled).
 
 ## Content
 
@@ -82,7 +82,7 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 - `src/data/tours.ts`, `tours2.ts`: the 11 tours
 - `src/data/storyChoices.ts`: decisions for the original 7 tours
 - `src/data/endings.ts`: profiles and endings
-- `src/i18n.ts`: interface text in FR / EN / AR
+- `src/i18n.ts`: interface text in FR / EN
 
 ## Navigating the museum
 
@@ -100,7 +100,7 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 
 - **Spiral of time** (Hall): the 41 rooms on a spiral, with 2006 at the centre, the golden 2026 portal halfway out and the future wing in dotted circles. Hover or tab over it, then step into a year.
 - **Chronoscope:** a slim bar under the header in every room, one tick per year. Click any tick to jump there.
-- **Ctrl+K / ⌘K:** search any year, word or tour (works in all three languages, ignores accents).
+- **Ctrl+K / ⌘K:** search any year, word or tour (works in both languages, ignores accents).
 - **Surprise me** (Hall and mascot): a random room.
 - **Time warp:** a short transition showing the new year when you change room (disabled with reduced motion).
 - **Twist rooms** have a glitching title.

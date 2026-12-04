@@ -16,83 +16,82 @@ type Msg = { text: L; p: 1 | 2 | 3; actions?: Action[] };
 type Action = "nextRoom" | "surprise" | "tourHere" | "hint" | "dossier" | "keys" | "palette" | "pingu";
 
 const N = {
-  name: T("Noctua", "Noctua", "نوكتوا"),
-  role: T("chouette gardienne du musée", "the museum's guardian owl", "البومة حارسة المتحف"),
-  ask: T("Que puis-je faire pour vous ?", "How can I help?", "كيف يمكنني مساعدتك؟"),
-  level: T("Discrète ↔ bavarde", "Discreet ↔ chatty", "متحفّظة ↔ ثرثارة"),
-  levels: [T("Silencieuse", "Silent", "صامتة"), T("Discrète", "Discreet", "متحفّظة"), T("Normale", "Normal", "عادية"), T("Bavarde", "Chatty", "ثرثارة")],
-  clippy: T("Mode « mascotte d'antan » (insistante)", "\"Old-school mascot\" mode (pushy)", "وضع «تميمة الزمن القديم» (ملحّة)"),
-  hush: T("Chut, tais-toi", "Hush", "اصمتي"),
-  minimize: T("Réduire", "Minimise", "تصغير"),
-  open: T("Ouvrir Noctua", "Open Noctua", "افتح نوكتوا"),
-  hushed: T("D'accord, je me tais. Cliquez sur moi si besoin.", "Okay, I'll be quiet. Click me if you need me.", "حسنًا، سأصمت. انقر عليّ إن احتجت."),
+  name: T("Noctua", "Noctua"),
+  role: T("chouette gardienne du musée", "the museum's guardian owl"),
+  ask: T("Que puis-je faire pour vous ?", "How can I help?"),
+  level: T("Discrète ↔ bavarde", "Discreet ↔ chatty"),
+  levels: [T("Silencieuse", "Silent"), T("Discrète", "Discreet"), T("Normale", "Normal"), T("Bavarde", "Chatty")],
+  clippy: T("Mode « mascotte d'antan » (insistante)", "\"Old-school mascot\" mode (pushy)"),
+  hush: T("Chut, tais-toi", "Hush"),
+  minimize: T("Réduire", "Minimise"),
+  open: T("Ouvrir Noctua", "Open Noctua"),
+  hushed: T("D'accord, je me tais. Cliquez sur moi si besoin.", "Okay, I'll be quiet. Click me if you need me."),
   a: {
-    nextRoom: T("Prochaine salle non visitée", "Next unvisited room", "القاعة التالية غير المزورة"),
-    surprise: T("Surprenez-moi", "Surprise me", "فاجئني"),
-    tourHere: T("Une histoire qui passe ici", "A story passing through here", "قصة تمرّ من هنا"),
-    hint: T("Un indice d'anomalie", "An anomaly clue", "دليل على شذوذ"),
-    dossier: T("Ouvrir le dossier", "Open the case file", "افتح الملف"),
-    keys: T("Raccourcis clavier", "Keyboard shortcuts", "اختصارات لوحة المفاتيح"),
-    palette: T("Aller à… (Ctrl+K)", "Go to… (Ctrl+K)", "انتقل إلى… (Ctrl+K)"),
-    pingu: T("Libérer le pingouin", "Release the penguin", "أطلق البطريق"),
+    nextRoom: T("Prochaine salle non visitée", "Next unvisited room"),
+    surprise: T("Surprenez-moi", "Surprise me"),
+    tourHere: T("Une histoire qui passe ici", "A story passing through here"),
+    hint: T("Un indice d'anomalie", "An anomaly clue"),
+    dossier: T("Ouvrir le dossier", "Open the case file"),
+    keys: T("Raccourcis clavier", "Keyboard shortcuts"),
+    palette: T("Aller à… (Ctrl+K)", "Go to… (Ctrl+K)"),
+    pingu: T("Libérer le pingouin", "Release the penguin"),
   } as Record<Action, L>,
   keys: T(
     "← → : salle ou étape précédente/suivante · Ctrl+K : aller à… · Échap : fermer · Tab : parcourir les objets.",
     "← → : previous/next room or stop · Ctrl+K: go to… · Esc: close · Tab: move between objects.",
-    "← → : القاعة أو المحطة السابقة/التالية · Ctrl+K: انتقل إلى… · Esc: إغلاق · Tab: التنقل بين العناصر.",
   ),
-  allVisited: T("Vous avez visité les 41 salles ! Essayez une visite-histoire.", "You've visited all 41 rooms! Try a story tour.", "لقد زرت القاعات الـ41 كلها! جرّب جولة قصصية."),
-  allFound: T("Toutes les anomalies sont consignées. La matrice est réparée… pour l'instant.", "Every anomaly is filed. The matrix is fixed… for now.", "سُجّلت كل الشذوذات. أُصلحت المصفوفة… حاليًا."),
+  allVisited: T("Vous avez visité les 41 salles ! Essayez une visite-histoire.", "You've visited all 41 rooms! Try a story tour."),
+  allFound: T("Toutes les anomalies sont consignées. La matrice est réparée… pour l'instant.", "Every anomaly is filed. The matrix is fixed… for now."),
 };
 
 const CLIPPY_NAGS: L[] = [
-  T("Il semble que vous visitiez un musée. Voulez-vous de l'aide ?", "It looks like you're visiting a museum. Would you like help?", "يبدو أنك تزور متحفًا. هل تريد مساعدة؟"),
-  T("Hou hou ! Saviez-vous que je peux aussi me taire ? Non ? Tant mieux !", "Hoo hoo! Did you know I can also be quiet? No? Good!", "هو هو! هل تعلم أنني أستطيع الصمت أيضًا؟ لا؟ أحسن!"),
-  T("Vous n'avez pas cliqué depuis 20 secondes. Tout va bien ? TOUT VA BIEN ?", "You haven't clicked in 20 seconds. All good? ALL GOOD?", "لم تنقر منذ 20 ثانية. هل كل شيء بخير؟ هل كل شيء بخير؟"),
-  T("Astuce n°47 : les chouettes ne dorment jamais pendant la Nuit de l'Info.", "Tip #47: owls never sleep during the Night of Info.", "نصيحة رقم 47: البوم لا ينام أبدًا خلال ليلة المعلوماتية."),
+  T("Il semble que vous visitiez un musée. Voulez-vous de l'aide ?", "It looks like you're visiting a museum. Would you like help?"),
+  T("Hou hou ! Saviez-vous que je peux aussi me taire ? Non ? Tant mieux !", "Hoo hoo! Did you know I can also be quiet? No? Good!"),
+  T("Vous n'avez pas cliqué depuis 20 secondes. Tout va bien ? TOUT VA BIEN ?", "You haven't clicked in 20 seconds. All good? ALL GOOD?"),
+  T("Astuce n°47 : les chouettes ne dorment jamais pendant la Nuit de l'Info.", "Tip #47: owls never sleep during the Night of Info."),
 ];
 
 function messageFor(e: AppEvent): Msg | null {
   switch (e.type) {
     case "page":
-      if (e.page === "") return { p: 2, text: T("Bienvenue au musée ! Astuce : Ctrl+K vous emmène n'importe où dans le temps.", "Welcome to the museum! Tip: Ctrl+K takes you anywhere in time.", "مرحبًا بك في المتحف! نصيحة: Ctrl+K يأخذك إلى أي مكان في الزمن."), actions: ["palette", "surprise"] };
-      if (e.page === "map") return { p: 2, text: T("Les portes entourées sont celles que vous avez visitées. Je vous emmène à la suivante ?", "Outlined doors are the ones you've visited. Shall I take you to the next one?", "الأبواب المحاطة هي التي زرتها. هل آخذك إلى التالي؟"), actions: ["nextRoom"] };
-      if (e.page === "tours") return { p: 2, text: T("Chaque visite est une histoire : vos choix changent la fin. « Soleils du Sud » est un bon début.", "Each tour is a story: your choices change the ending. \"Suns of the South\" is a good start.", "كل جولة قصة: اختياراتك تغيّر النهاية. «شموس الجنوب» بداية جيدة.") };
-      if (e.page === "voyage") return { p: 2, text: T("Bienvenue dans le tunnel du temps ! Défilez pour voyager, Espace pour le pilote automatique, Entrée pour entrer dans une salle.", "Welcome to the time tunnel! Scroll to travel, Space for autopilot, Enter to step into a room.", "مرحبًا بك في نفق الزمن! مرّر للسفر، والمسافة للقيادة التلقائية، وEnter لدخول قاعة.") };
-      if (e.page === "anomalies") return { p: 2, text: T("Le dossier ! Chaque indice correspond à un détail discret quelque part dans le musée.", "The case file! Each clue points to a discreet detail somewhere in the museum.", "الملف! كل دليل يشير إلى تفصيل خفي في مكان ما من المتحف.") };
+      if (e.page === "") return { p: 2, text: T("Bienvenue au musée ! Astuce : Ctrl+K vous emmène n'importe où dans le temps.", "Welcome to the museum! Tip: Ctrl+K takes you anywhere in time."), actions: ["palette", "surprise"] };
+      if (e.page === "map") return { p: 2, text: T("Les portes entourées sont celles que vous avez visitées. Je vous emmène à la suivante ?", "Outlined doors are the ones you've visited. Shall I take you to the next one?"), actions: ["nextRoom"] };
+      if (e.page === "tours") return { p: 2, text: T("Chaque visite est une histoire : vos choix changent la fin. « Soleils du Sud » est un bon début.", "Each tour is a story: your choices change the ending. \"Suns of the South\" is a good start.") };
+      if (e.page === "voyage") return { p: 2, text: T("Bienvenue dans le tunnel du temps ! Défilez pour voyager, Espace pour le pilote automatique, Entrée pour entrer dans une salle.", "Welcome to the time tunnel! Scroll to travel, Space for autopilot, Enter to step into a room.") };
+      if (e.page === "anomalies") return { p: 2, text: T("Le dossier ! Chaque indice correspond à un détail discret quelque part dans le musée.", "The case file! Each clue points to a discreet detail somewhere in the museum.") };
       return null;
     case "roomEnter":
-      if (e.twist) return { p: e.first ? 2 : 3, text: T("Hmm… ce souvenir est instable. Ouvrez l'œil, certains détails ne collent pas.", "Hmm… this memory is unstable. Keep your eyes open, some details don't add up.", "هممم… هذه الذكرى غير مستقرة. افتح عينيك، بعض التفاصيل لا تتطابق."), actions: ["hint"] };
-      if (e.first) return { p: 2, text: T("Nouvelle salle ! L'objet interactif plus bas cache un cristal de mémoire.", "New room! The interactive object below hides a memory crystal.", "قاعة جديدة! المعروض التفاعلي في الأسفل يخفي بلّورة ذاكرة."), actions: ["tourHere"] };
-      return { p: 3, text: T("Déjà venu ici… Les flèches ← → vous font changer d'année.", "Been here before… The ← → arrows change the year.", "لقد جئت إلى هنا من قبل… السهمان ← → يغيّران السنة."), actions: ["nextRoom"] };
+      if (e.twist) return { p: e.first ? 2 : 3, text: T("Hmm… ce souvenir est instable. Ouvrez l'œil, certains détails ne collent pas.", "Hmm… this memory is unstable. Keep your eyes open, some details don't add up."), actions: ["hint"] };
+      if (e.first) return { p: 2, text: T("Nouvelle salle ! L'objet interactif plus bas cache un cristal de mémoire.", "New room! The interactive object below hides a memory crystal."), actions: ["tourHere"] };
+      return { p: 3, text: T("Déjà venu ici… Les flèches ← → vous font changer d'année.", "Been here before… The ← → arrows change the year."), actions: ["nextRoom"] };
     case "solved":
-      return { p: 2, text: T("Bravo ! Cristal gagné. On continue ?", "Well done! Crystal earned. Shall we go on?", "أحسنت! ربحت بلّورة. هل نكمل؟"), actions: ["nextRoom"] };
+      return { p: 2, text: T("Bravo ! Cristal gagné. On continue ?", "Well done! Crystal earned. Shall we go on?"), actions: ["nextRoom"] };
     case "wrong":
-      return { p: 1, text: T("Pas grave ! La réponse se cache souvent dans les œuvres juste au-dessus. Vous pouvez réessayer.", "No worries! The answer is often hidden in the exhibits just above. You can try again.", "لا بأس! غالبًا ما يختبئ الجواب في المعروضات أعلاه مباشرة. يمكنك المحاولة مجددًا.") };
+      return { p: 1, text: T("Pas grave ! La réponse se cache souvent dans les œuvres juste au-dessus. Vous pouvez réessayer.", "No worries! The answer is often hidden in the exhibits just above. You can try again.") };
     case "blocked":
-      return { p: 1, text: T("Le bouton « Suivant » attend votre décision : choisissez une des options encadrées en pointillés.", "The \"Next\" button is waiting for your decision: pick one of the options in the dashed box.", "زر «التالي» ينتظر قرارك: اختر أحد الخيارات في الإطار المنقّط.") };
+      return { p: 1, text: T("Le bouton « Suivant » attend votre décision : choisissez une des options encadrées en pointillés.", "The \"Next\" button is waiting for your decision: pick one of the options in the dashed box.") };
     case "tourStart":
-      return { p: 2, text: T("Je me fais discrète : votre guide prend le relais. Vos décisions s'inscrivent dans le carnet de route.", "I'll keep quiet: your guide takes over. Your decisions go in the logbook.", "سأتنحّى: مرشدك يتولى الأمر. تُدوَّن قراراتك في دفتر الرحلة.") };
+      return { p: 2, text: T("Je me fais discrète : votre guide prend le relais. Vos décisions s'inscrivent dans le carnet de route.", "I'll keep quiet: your guide takes over. Your decisions go in the logbook.") };
     case "tourEnd":
-      return { p: 2, text: T("Quel voyage ! Votre profil global s'affiche sur la page Visites.", "What a journey! Your overall profile is on the Tours page.", "يا لها من رحلة! يظهر ملفك العام في صفحة الجولات.") };
+      return { p: 2, text: T("Quel voyage ! Votre profil global s'affiche sur la page Visites.", "What a journey! Your overall profile is on the Tours page.") };
     case "anomaly":
       return {
         p: 1,
         text:
           e.n >= e.total
             ? N.allFound
-            : T(`Anomalie ${e.n}/${e.total} consignée ! Quelque chose cloche dans la réalité…`, `Anomaly ${e.n}/${e.total} filed! Something is wrong with reality…`, `تم تسجيل الشذوذ ${e.n}/${e.total}! هناك خلل ما في الواقع…`),
+            : T(`Anomalie ${e.n}/${e.total} consignée ! Quelque chose cloche dans la réalité…`, `Anomaly ${e.n}/${e.total} filed! Something is wrong with reality…`),
         actions: ["dossier"],
       };
     case "travel":
       return null;
     case "network":
       return e.online
-        ? { p: 2, text: T("Le réseau est revenu. Fin du Grand Silence !", "The network is back. The Great Silence is over!", "عادت الشبكة. انتهى الصمت الكبير!") }
-        : { p: 1, text: T("Plus de réseau ? Comme en 2029 ! Pas de panique : le musée fonctionne hors ligne.", "No network? Just like 2029! Don't panic: the museum works offline.", "لا شبكة؟ تمامًا كما في 2029! لا داعي للذعر: المتحف يعمل دون اتصال."), actions: ["nextRoom"] };
+        ? { p: 2, text: T("Le réseau est revenu. Fin du Grand Silence !", "The network is back. The Great Silence is over!") }
+        : { p: 1, text: T("Plus de réseau ? Comme en 2029 ! Pas de panique : le musée fonctionne hors ligne.", "No network? Just like 2029! Don't panic: the museum works offline."), actions: ["nextRoom"] };
     case "pingu":
-      if (e.state === "start") return { p: 1, text: T("← → pour marcher, Espace ou ↑ pour sauter, Échap pour arrêter. Les boutons font rebondir !", "← → to walk, Space or ↑ to jump, Esc to stop. Buttons are bouncy!", "← → للمشي، المسافة أو ↑ للقفز، Esc للتوقف. الأزرار تقفز!") };
-      if (e.state === "win") return { p: 1, text: T("La banquise de Pingu est reconstruite ! Il vous remercie avec un poisson.", "Pingu's ice floe is rebuilt! He thanks you with a fish.", "أُعيد بناء جليد بينغو! يشكرك بسمكة.") };
+      if (e.state === "start") return { p: 1, text: T("← → pour marcher, Espace ou ↑ pour sauter, Échap pour arrêter. Les boutons font rebondir !", "← → to walk, Space or ↑ to jump, Esc to stop. Buttons are bouncy!") };
+      if (e.state === "win") return { p: 1, text: T("La banquise de Pingu est reconstruite ! Il vous remercie avec un poisson.", "Pingu's ice floe is rebuilt! He thanks you with a fish.") };
       return null;
   }
 }
@@ -180,7 +179,7 @@ export function Mascot({ year, onTour = false }: { year?: number; onTour?: boole
         say({ p: 3, text: CLIPPY_NAGS[Math.floor(Math.random() * CLIPPY_NAGS.length)], actions: ["surprise"] });
       } else if (!clippy && quiet > 60000) {
         reset();
-        say({ p: 3, text: T("Vous êtes toujours là ? Je peux vous emmener dans une salle au hasard.", "Still there? I can take you to a random room.", "هل ما زلت هنا؟ يمكنني أخذك إلى قاعة عشوائية."), actions: ["surprise", "nextRoom"] });
+        say({ p: 3, text: T("Vous êtes toujours là ? Je peux vous emmener dans une salle au hasard.", "Still there? I can take you to a random room."), actions: ["surprise", "nextRoom"] });
       }
     }, 5000);
     return () => {

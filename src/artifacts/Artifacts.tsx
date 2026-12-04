@@ -185,7 +185,7 @@ function Unlock({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
             <span className="phone-batt" aria-hidden />
           </div>
           <div className="phone-time">9:41</div>
-          <div className="phone-date">{t(T("mardi 9 janvier", "Tuesday, January 9", "الثلاثاء 9 يناير"))}</div>
+          <div className="phone-date">{t(T("mardi 9 janvier", "Tuesday, January 9"))}</div>
           {done ? (
             <div className="phone-apps" aria-hidden>
               {Array.from({ length: 12 }, (_, i) => (
@@ -219,7 +219,7 @@ function Neurons({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
   }, [done, onDone]);
   const W = 560, H = 280;
   const pos = (l: number, i: number) => ({ x: 40 + l * ((W - 150) / (layers.length - 1)), y: ((i + 1) * H) / (layers[l] + 1) });
-  const outputs = [T("chien", "dog", "كلب"), T("chat", "cat", "قطة"), T("voiture", "car", "سيارة")];
+  const outputs = [T("chien", "dog"), T("chat", "cat"), T("voiture", "car")];
   return (
     <div className="neurons">
       <p className="artifact-hint">{t(a.hint!)}</p>
@@ -253,7 +253,7 @@ function Neurons({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
       <div className="neuron-inputs">
         {active.map((on, i) => (
           <button key={i} className={`chip ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => setActive((s) => s.map((v, j) => (j === i ? !v : v)))}>
-            {t(T("Pixel", "Pixel", "بكسل"))} {i + 1}
+            {t(T("Pixel", "Pixel"))} {i + 1}
           </button>
         ))}
       </div>
@@ -323,8 +323,8 @@ function Go({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
       {done && (
         <p className="artifact-note">
           {guess && guess[0] === target[0] && guess[1] === target[1]
-            ? t(T("Vous pensez comme AlphaGo !", "You think like AlphaGo!", "أنت تفكر مثل ألفاغو!"))
-            : t(T("Vous avez joué comme un humain. Voici le coup de la machine :", "You played like a human. Here is the machine's move:", "لقد لعبت كإنسان. هذه نقلة الآلة:"))}
+            ? t(T("Vous pensez comme AlphaGo !", "You think like AlphaGo!"))
+            : t(T("Vous avez joué comme un humain. Voici le coup de la machine :", "You played like a human. Here is the machine's move:"))}
         </p>
       )}
       {done && <Done text={a.done} />}
@@ -336,13 +336,13 @@ function Go({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
 function Focus({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
   const { t } = useApp();
   const sites = [
-    T("Hawaï (SMA)", "Hawaii (SMA)", "هاواي (SMA)"),
-    T("Arizona", "Arizona", "أريزونا"),
-    T("Mexique", "Mexico", "المكسيك"),
-    T("Chili (ALMA)", "Chile (ALMA)", "تشيلي (ALMA)"),
-    T("Chili (APEX)", "Chile (APEX)", "تشيلي (APEX)"),
-    T("Espagne", "Spain", "إسبانيا"),
-    T("Pôle Sud", "South Pole", "القطب الجنوبي"),
+    T("Hawaï (SMA)", "Hawaii (SMA)"),
+    T("Arizona", "Arizona"),
+    T("Mexique", "Mexico"),
+    T("Chili (ALMA)", "Chile (ALMA)"),
+    T("Chili (APEX)", "Chile (APEX)"),
+    T("Espagne", "Spain"),
+    T("Pôle Sud", "South Pole"),
   ];
   const [n, setN] = useState(1);
   const total = 8;
@@ -362,13 +362,13 @@ function Focus({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
       </div>
       <div className="focus-bar">
         <span className="mono">
-          {n}/{total} {t(T("observatoires", "observatories", "مراصد"))}
+          {n}/{total} {t(T("observatoires", "observatories"))}
         </span>
         <button className="btn btn-accent" disabled={done} onClick={() => setN((v) => Math.min(total, v + 1))}>
           + {t(sites[Math.min(sites.length - 1, n - 1)])}
         </button>
       </div>
-      <p className="artifact-note small">{t(T("Départ : le télescope JCMT, à Hawaï.", "Start: the JCMT telescope, Hawaii.", "البداية: تلسكوب JCMT في هاواي."))}</p>
+      <p className="artifact-note small">{t(T("Départ : le télescope JCMT, à Hawaï.", "Start: the JCMT telescope, Hawaii."))}</p>
       {done && <Done text={a.done} />}
     </div>
   );
@@ -405,13 +405,13 @@ function Bug2038({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
       </div>
       <div className="row gap">
         <button className="btn" onClick={() => { setV(MAX - 9); setPatched(false); setRunning(true); }}>
-          <RotateCcw size={16} aria-hidden /> {t(T("Compte à rebours", "Countdown", "العدّ التنازلي"))}
+          <RotateCcw size={16} aria-hidden /> {t(T("Compte à rebours", "Countdown"))}
         </button>
         <button className="btn btn-accent" disabled={patched || !running} onClick={() => setPatched(true)}>
-          <Zap size={16} aria-hidden /> {t(T("Appliquer le correctif 64 bits", "Apply the 64-bit patch", "طبّق تصحيح 64 بت"))}
+          <Zap size={16} aria-hidden /> {t(T("Appliquer le correctif 64 bits", "Apply the 64-bit patch"))}
         </button>
       </div>
-      {overflowed && <p className="artifact-note warn">{t(T("Trop tard : le système se croit en décembre 1901 ! Recommencez.", "Too late: the system thinks it's December 1901! Try again.", "فات الأوان: يظن النظام أننا في ديسمبر 1901! أعد المحاولة."))}</p>}
+      {overflowed && <p className="artifact-note warn">{t(T("Trop tard : le système se croit en décembre 1901 ! Recommencez.", "Too late: the system thinks it's December 1901! Try again."))}</p>}
       {patched && <Done text={a.done} />}
     </div>
   );
@@ -422,14 +422,14 @@ function Storm({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
   const { t } = useApp();
   const systems = useMemo(
     () => [
-      { id: "gps", icon: Navigation, label: T("GPS", "GPS", "تحديد المواقع"), offline: false },
-      { id: "sat", icon: Satellite, label: T("Internet satellite", "Satellite internet", "إنترنت فضائي"), offline: false },
-      { id: "cloud", icon: Smartphone, label: T("Applis dans le cloud", "Cloud apps", "تطبيقات سحابية"), offline: false },
-      { id: "radio", icon: Radio, label: T("Radioamateur", "Ham radio", "راديو الهواة"), offline: true },
-      { id: "map", icon: MapIcon, label: T("Carte papier", "Paper map", "خريطة ورقية"), offline: true },
-      { id: "mesh", icon: Wifi, label: T("Réseau maillé local", "Local mesh network", "شبكة محلية متشابكة"), offline: true },
-      { id: "lib", icon: BookOpen, label: T("Bibliothèque hors ligne", "Offline library", "مكتبة دون اتصال"), offline: true },
-      { id: "solar", icon: Lightbulb, label: T("Lampe solaire", "Solar lamp", "مصباح شمسي"), offline: true },
+      { id: "gps", icon: Navigation, label: T("GPS", "GPS"), offline: false },
+      { id: "sat", icon: Satellite, label: T("Internet satellite", "Satellite internet"), offline: false },
+      { id: "cloud", icon: Smartphone, label: T("Applis dans le cloud", "Cloud apps"), offline: false },
+      { id: "radio", icon: Radio, label: T("Radioamateur", "Ham radio"), offline: true },
+      { id: "map", icon: MapIcon, label: T("Carte papier", "Paper map"), offline: true },
+      { id: "mesh", icon: Wifi, label: T("Réseau maillé local", "Local mesh network"), offline: true },
+      { id: "lib", icon: BookOpen, label: T("Bibliothèque hors ligne", "Offline library"), offline: true },
+      { id: "solar", icon: Lightbulb, label: T("Lampe solaire", "Solar lamp"), offline: true },
     ],
     [],
   );
@@ -444,7 +444,7 @@ function Storm({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
     <div className={`storm ${storm ? "is-storm" : ""}`}>
       <p className="artifact-hint">{t(a.hint!)}</p>
       <button className="btn btn-accent" onClick={() => { setStorm((s) => !s); setOn({}); }}>
-        <Zap size={16} aria-hidden /> {storm ? t(T("Fin de la tempête", "End the storm", "إنهاء العاصفة")) : t(T("Déclencher la tempête solaire", "Trigger the solar storm", "أطلق العاصفة الشمسية"))}
+        <Zap size={16} aria-hidden /> {storm ? t(T("Fin de la tempête", "End the storm")) : t(T("Déclencher la tempête solaire", "Trigger the solar storm"))}
       </button>
       <ul className="storm-grid">
         {systems.map((s) => {
@@ -554,12 +554,12 @@ function Memory({ a, onDone }: { a: BespokeArtifact } & DoneProps) {
   const { t } = useApp();
   const pairs = useMemo(
     () => [
-      { k: "iphone", a: T("iPhone", "iPhone", "آيفون"), b: "2007" },
-      { k: "alex", a: T("AlexNet", "AlexNet", "أليكس نت"), b: "2012" },
-      { k: "go", a: T("Coup 37", "Move 37", "النقلة 37"), b: "2016" },
-      { k: "mrna", a: T("Vaccin ARNm", "mRNA vaccine", "لقاح mRNA"), b: "2020" },
-      { k: "chat", a: T("ChatGPT", "ChatGPT", "ChatGPT"), b: "2022" },
-      { k: "apo", a: T("Apophis", "Apophis", "أبوفيس"), b: "2029" },
+      { k: "iphone", a: T("iPhone", "iPhone"), b: "2007" },
+      { k: "alex", a: T("AlexNet", "AlexNet"), b: "2012" },
+      { k: "go", a: T("Coup 37", "Move 37"), b: "2016" },
+      { k: "mrna", a: T("Vaccin ARNm", "mRNA vaccine"), b: "2020" },
+      { k: "chat", a: T("ChatGPT", "ChatGPT"), b: "2022" },
+      { k: "apo", a: T("Apophis", "Apophis"), b: "2029" },
     ],
     [],
   );
