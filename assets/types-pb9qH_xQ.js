@@ -1,0 +1,1 @@
+var e=(e,t)=>({fr:e,en:t}),t=e=>e<=2010?`gloss`:e<=2016?`flat`:e<=2026?`neon`:`holo`,n={gloss:e(`Ère du Web 2.0 brillant`,`Glossy Web 2.0 era`),flat:e(`Ère du design plat`,`Flat design era`),neon:e(`Ère du verre et des néons`,`Glass & neon era`),holo:e(`Ère holographique`,`Holographic era`)};export{e as n,t as r,n as t};
