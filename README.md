@@ -70,7 +70,7 @@ The axe scan also passes in Arabic, in high contrast, and at 130 % text size wit
 
 **Deploy.**
 - **Any static host** (Vercel, Netlify, Cloudflare Pages, GitHub Pages): build command `npm run build`, output folder `dist`. No rewrites are needed (hash routing, relative `base`).
-- **GitHub Pages:** the workflow is included (`.github/workflows/pages.yml`). It runs `npm test`, then builds and deploys on every push to `main`.
+- **Live site: https://saiid27.github.io/nuit-info/**, served by GitHub Pages from the `gh-pages` branch. The workflow (`.github/workflows/pages.yml`) runs `npm test`, builds with the site URL and republishes `gh-pages` on every push to `voyage-3d` (the default branch) or `main`.
 - **Social previews:** set `SITE_URL=https://your-domain` at build time so the preview image has an absolute URL.
 
 Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space Grotesk / Cairo (OFL, bundled).
