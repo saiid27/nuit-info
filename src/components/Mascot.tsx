@@ -137,7 +137,9 @@ export function Mascot({ year, onTour = false }: { year?: number; onTour?: boole
 
   const say = useCallback((m: Msg) => {
     const { mascotLevel, clippy, mascotMin } = levelRef.current;
-    const level = clippy ? 3 : mascotLevel;
+    // On phones and short screens the bubble would cover the page: only needed help pops up by itself.
+    const compact = window.innerWidth < 700 || window.innerHeight < 600;
+    const level = clippy ? 3 : compact ? Math.min(mascotLevel, 1) : mascotLevel;
     if (mascotMin || m.p > level) return;
     setInfo(null);
     setMsg(m);

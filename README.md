@@ -47,7 +47,8 @@ npm install
 npm run dev      # http://localhost:5173
 npm test         # content audit: 41 rooms, 11 tours, 46 decisions, 9 anomalies, every string in FR/EN/AR
 npm run build    # static site in dist/ (hash routing + offline service worker, deployable anywhere)
-npm run e2e      # 64 end-to-end checks on dist/ (needs Playwright + Chromium; axe-core optional)
+npm run e2e      # 64 end-to-end checks
+node scripts/screens.cjs out fr   # layout check on 13 screen sizes × 9 pages (overflow, overlaps, clipped text, off-screen controls) on dist/ (needs Playwright + Chromium; axe-core optional)
 ```
 
 `npm run e2e` checks:
@@ -87,6 +88,7 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 
 - **The Journey** (`#/voyage`, the museum's main door): a real-time 3D time tunnel (three.js, loaded only when needed).
   - **One gate per year**, in its room's colours and its era's shape: round rings for Web 2.0, square frames for flat design, hexagons for neon, double rotating arcs for the holographic future.
+  - **Each era has its own portal architecture:** a chrome torus with glass beads (Web 2.0), stacked paper frames with geometric badges and long shadows (flat), neon tubes with circuit traces and a radar sweep (neon), a gyroscope of tumbling light rings (holographic). Every portal turns an engraved ring of all forty years, 2006 → 2046.
   - **The 2026 portal** is a large golden ring with a swirling vortex.
   - **Every portal is alive:** a translucent energy membrane swirls inside it and brightens as you approach, glowing particles orbit its rim, and era details decorate it (a glossy highlight arc, flat corner blocks, a second neon hexagon, holographic arcs). A Nuit de l'Info plaque hangs under each gate with its edition number and participant count; future editions are marked as imagined.
   - **Floating relics from that year's history** drift and bob around each gate, one per exhibit: the 2007 iPhone 📱, the cat 🐱 AlexNet learned to see, the go stone ⚫ of move 37, the M87* black hole 🕳️, Apophis ☄️, the footprint on Mars 👣, and more (`src/data/relics.ts`). Hover or tap one to read its story; click it to land in its room, scrolled to that exhibit, which glows. The same relics are listed as buttons in the info panel for keyboard and screen-reader users.
@@ -114,7 +116,7 @@ Stack: React 18, TypeScript, Vite, Motion, Lucide icons; fonts Fraunces / Space 
 | Original, consistent integration | The owl is the Nuit de l'Info's night animal, with her own moon badge, blinking eyes, a beak that moves while talking and a personality. She also appears as a guide in one tour. |
 | Reacts to at least 3 situations | Arriving on the Hall, map, tours or case file; entering a new, revisited or twist room; a successful interactive object; a **wrong quiz answer**; being **blocked** in a story (Next pressed without choosing); a tour starting or ending; finding an anomaly; Pingu starting or winning; **60 s of inactivity**. Changing page clears any stale remark. |
 | Genuinely useful | One-click actions: *next unvisited room*, *a story passing through here* (opens the tour at this year), *surprise me*, *Ctrl+K search*, *anomaly clue*, *keyboard shortcuts*, *release the penguin*. In tours she explains why "Next" is waiting, and after a wrong answer she says where to look. |
-| User control | Click the owl to open her panel: a **discreet ↔ chatty** slider (silent / discreet / normal / chatty), **"Hush"**, **minimise**, and a **pushy "old-school mascot" mode** that nags every 20 s so you can compare. Choices are saved in `localStorage`. Each message has a priority (1 = needed help, 2 = context, 3 = chatter) and is shown only if it is at or below the chosen level. |
+| User control | On phones and short screens she only volunteers priority-1 help so she never covers the page. Click the owl to open her panel: a **discreet ↔ chatty** slider (silent / discreet / normal / chatty), **"Hush"**, **minimise**, and a **pushy "old-school mascot" mode** that nags every 20 s so you can compare. Choices are saved in `localStorage`. Each message has a priority (1 = needed help, 2 = context, 3 = chatter) and is shown only if it is at or below the chosen level. |
 | Accessibility | Keyboard reachable (Tab), Esc closes, text only (no sound), `aria-live="polite"` messages, high-contrast styles, and all her animations (bobbing, blinking, nagging) stop with reduced motion. On tour pages she sits at the top so she never covers the story controls. |
 
 Code: `src/components/Mascot.tsx`, events in `src/events.ts`.

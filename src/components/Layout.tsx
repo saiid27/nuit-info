@@ -124,6 +124,17 @@ export function Layout({ current, children }: { current: string; children: React
   const { parts } = useRoute();
   const roomYear = parts[0] === "room" ? Number(parts[1]) : undefined;
   const futureRoom = roomYear !== undefined && roomYear > 2026;
+  // The header wraps differently at every width: publish its real height for sticky/fullscreen layouts.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const set = () => document.documentElement.style.setProperty("--header-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     const on = () => emit({ type: "network", online: true });
     const off = () => emit({ type: "network", online: false });
@@ -147,7 +158,7 @@ export function Layout({ current, children }: { current: string; children: React
       <a className="skip" href="#main">
         {t(UI.skip)}
       </a>
-      <header className="topbar">
+      <header className="topbar" ref={headerRef}>
         <a className="brand" href={href("")} aria-label={t(UI.brand)}>
           <span className="brand-mark" aria-hidden>
             <Moon size={18} />
