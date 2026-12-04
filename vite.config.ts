@@ -52,11 +52,16 @@ export default defineConfig({
   plugins: [react(), serviceWorker(), absoluteOg()],
   base: "./",
   build: {
+    // three.js is ~500 kB but only loads with the journey and room flights, in its own cached chunk.
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ["react", "react-dom"],
-          motion: ["motion/react"],
+        manualChunks(id: string) {
+          if (!id.includes("node_modules")) return undefined;
+          if (id.includes("/three/")) return "three";
+          if (id.includes("/motion") || id.includes("/framer-motion/")) return "motion";
+          if (id.includes("/react-dom/") || id.includes("/react/") || id.includes("/scheduler/")) return "react";
+          return undefined;
         },
       },
     },
